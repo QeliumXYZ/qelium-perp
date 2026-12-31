@@ -1,0 +1,35 @@
+# QELIUM Perp
+
+**Perpetual trading, secured post-quantum.** Live on X Layer mainnet (chain 196): https://qelium.xyz
+
+QELIUM is a quantum-gated perpetual trading platform built on existing Orderly mainnet markets. Each user owns a per-user **Quantum Account contract** on X Layer; that contract — not the user's ordinary wallet — owns the Orderly account.
+
+## How it works
+
+- **ML-DSA-65 device key** (created in the browser) authorizes account actions: set/rotate delegate, deposit, withdraw/exit. Signatures are verified on-chain by X Layer's post-quantum precompiles.
+- **SLH-DSA root key** for recovery and device/delegate rotation.
+- **Quantum authorization before trading**: long, short, close, and cancel require the quantum password; an ML-DSA intent binds the exact order before QELIUM releases it to Orderly.
+- **Delegate + trade-only key**: the delegate signs to Orderly for the Quantum Account; the trading key has `read,trading` scope only (no withdraw), 24-hour expiry, renew/revoke in Profile.
+- **Withdrawals** from Orderly can only land in the user's Quantum Account contract; funds leave it only with a valid post-quantum signature to the user's wallet.
+- The encrypted identity backup stays in the user's browser/device — it is not uploaded to QELIUM's server.
+
+## Mainnet
+
+- Website: https://qelium.xyz
+- X: https://x.com/qeliumts
+- Chain: X Layer mainnet (196), Orderly broker `qelium`
+- Quantum Account factory: `0x30d508fB4432E445cd5459e102a8A1e412059812`
+- $QELIUM token: `0x5a7a538377c4293919d3a5b17acb427c43d91a63` (launched on Xeno; trading fees + protocol revenue are planned to fund staking rewards — staking is not live yet, no yield promised)
+
+## Repository layout
+
+- `contracts/` — QuantumAccount + factory Solidity source (no admin, no upgrade, no arbitrary call, no rescue)
+- `site/` — web app (single-page, English/中文)
+- `worker-src.js` — Cloudflare Pages worker: RPC/Orderly proxy allowlist, rate limits, security headers. No relayer, no faucet.
+
+## Honest limits
+
+- Margin sits in Orderly custody; QELIUM controls account ownership and the withdrawal path, not Orderly's vault.
+- Orderly does not verify ML-DSA for orders; a leaked trading key can trade until expiry/revoke but cannot withdraw.
+- Backup file + password together give full control; losing both locks the account permanently.
+- No independent third-party audit yet.
