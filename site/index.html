@@ -149,7 +149,7 @@ h2{font-size:15px;font-weight:700;letter-spacing:.02em}
 .sym-badge svg{width:100%;height:100%;display:block}
 .tok{display:inline-grid;place-items:center;flex:none;border-radius:50%;overflow:hidden;vertical-align:middle;
  box-shadow:0 0 0 1px rgba(240,236,227,.14)}
-.tok svg{width:100%;height:100%;display:block}
+.tok svg,.tok img{width:100%;height:100%;display:block;object-fit:cover}
 .tok.sm{width:18px;height:18px;margin-right:8px;transform:translateY(-1px)}
 .tok.md{width:30px;height:30px;margin-right:11px}
 .mkt-cell{display:flex;align-items:center;min-width:0}
@@ -639,7 +639,7 @@ footer{color:var(--dim);font-size:12px;padding:28px 0 12px;border-top:1px solid 
   </div>
  </div>
  <div class="hero-stats">
-  <div class="hstat"><b>9</b><span>Mainnet markets</span></div>
+  <div class="hstat"><b>15</b><span>Mainnet markets</span></div>
   <div class="hstat"><b>10x</b><span>QELIUM max leverage</span></div>
   <div class="hstat"><b>ML-DSA</b><span>Order intent signed in QELIUM</span></div>
   <div class="hstat"><b>SLH-DSA</b><span>Root-key recovery</span></div>
@@ -790,7 +790,7 @@ footer{color:var(--dim);font-size:12px;padding:28px 0 12px;border-top:1px solid 
 <!-- ============ MARKETS ============ -->
 <section class="page" id="page-markets">
  <h1>Markets</h1>
- <p class="sub">Nine existing Orderly mainnet markets under broker qelium. QELIUM does not list new markets or operate the orderbook or vault; margin sits in Orderly custody. Deposits settle on X Layer mainnet (196).</p>
+ <p class="sub">Fifteen existing Orderly mainnet markets under broker qelium. QELIUM does not list new markets or operate the orderbook or vault; margin sits in Orderly custody. Deposits settle on X Layer mainnet (196).</p>
  <div class="kpis" id="mktKpis"></div>
  <div class="toolbar">
   <div class="search"><span style="color:var(--dim)">⌕</span><input id="mktSearch" placeholder="Search market…"></div>
@@ -929,11 +929,20 @@ footer{color:var(--dim);font-size:12px;padding:28px 0 12px;border-top:1px solid 
    <p>The order panel fee estimate uses a 0.03% taker rate for both market and limit orders. Actual maker/taker fees may differ, and funding, slippage, gas and deposit/withdraw costs are not included in that estimate. Funding is shown per 8 hours and is exchanged between longs and shorts at the market funding rate; check Orderly's current market data before trading.</p>
    <p>Setup, deposit, withdraw and exit require OKB gas on X Layer from your wallet. A deposit also requires Orderly's vault deposit fee in OKB: QELIUM reads the fee, shows it before you authorize, signs a maximum fee 20% above it, and the contract refunds any excess OKB sent. Withdrawals currently show an observed 1 USDC Orderly fee hardcoded in this interface; that fee belongs to Orderly, not QELIUM, and may change. Any QELIUM front-end margin above Orderly's base fee must be shown before you authorize.</p>
    <h3>Leverage & liquidation</h3>
-   <p>QELIUM caps leverage at 10x on the nine listed mainnet markets, but Orderly may still reject a leverage or order. Before release, QELIUM sets the chosen leverage with an isolated-margin flag and sends the order as isolated-margin. Real isolated-margin liquidation separation is still being verified, so do not rely on complete separation between positions yet. The liquidation price in the panel is a simplified estimate; Orderly margin rules, mark price, funding, fees and fills control the real outcome.</p>
+   <p>QELIUM caps leverage at 10x on the fifteen listed mainnet markets, but Orderly may still reject a leverage or order. Before release, QELIUM sets the chosen leverage with an isolated-margin flag and sends the order as isolated-margin. Real isolated-margin liquidation separation is still being verified, so do not rely on complete separation between positions yet. The liquidation price in the panel is a simplified estimate; Orderly margin rules, mark price, funding, fees and fills control the real outcome.</p>
    <h3>Deposits & withdrawals</h3>
    <p>Setup order is: deploy Quantum Account → register/link delegate → add trading key. There is no faucet on mainnet: you need OKB in your wallet for X Layer gas and USDC on X Layer to deposit. An earlier identity or backup keeps the same quantum keys; on unlock it is migrated to a new mainnet Quantum Account with a fresh delegate and trading key, and old balances do not carry over.</p>
    <p>For a deposit, you choose the amount first, then re-enter the quantum password. USDC already in the Quantum Account contract is used first; any remainder is transferred from your connected wallet, which also pays gas and any deposit fee. The deposit then enters Orderly's mainnet vault and margin system.</p>
    <p>For a withdrawal, you choose the amount and destination wallet first, then re-enter the quantum password. QELIUM attempts PnL settlement, requests withdrawal from Orderly only to your Quantum Account contract, waits for arrival minus the observed 1 USDC Orderly fee, then ML-DSA-signs the contract exit to the authorized connected wallet. Timing varies and can exceed about a minute. If USDC is already in the contract, the contract-only path avoids another Orderly fee. Check Orderly, contract and wallet balances before retrying any pending step.</p>
+   <h3>Verify it yourself — no trust required</h3>
+   <p>Your backup JSON is created and encrypted in your browser (PBKDF2 + AES-GCM) and is <b>never uploaded to QELIUM</b>. The password and secrets never leave your device; QELIUM's worker only proxies RPC and Orderly requests and cannot authorize a contract exit. You do not have to take our word for it:</p>
+   <ul>
+    <li><b>Open source:</b> <a href="https://github.com/QeliumXYZ/qelium-perp" target="_blank" rel="noopener noreferrer">github.com/QeliumXYZ/qelium-perp</a> — contracts, website and worker source.</li>
+    <li><b>Verified contracts:</b> factory <code style="word-break:break-all">0x30d508fB4432E445cd5459e102a8A1e412059812</code> and Quantum Account bytecode are verified on Sourcify with an <b>exact match</b> (chain 196): <a href="https://repo.sourcify.dev/196/0x30d508fB4432E445cd5459e102a8A1e412059812" target="_blank" rel="noopener noreferrer">factory source</a>. No admin, no upgrade, no arbitrary call, no rescue function.</li>
+    <li><b>Offline recovery:</b> download <a href="/recovery.html" download="recovery.html">recovery.html</a> (single file, SHA-256 <code style="word-break:break-all">4dbb33a29c7a3ee6b74e6eb3526828033ccbfff02a18a9a046397d6d2a49d63a</code>), disconnect, and open it locally. With your backup JSON and password it decrypts and ML-DSA-signs a contract exit on your device — even if qelium.xyz is down. It exits USDC already in your Quantum Account; margin inside Orderly must first be withdrawn to the contract.</li>
+    <li><b>Build hashes:</b> SHA-256 of the deployed site files are published in <a href="/build-hashes.json" target="_blank" rel="noopener noreferrer">build-hashes.json</a> and in the GitHub repo (TRUST.md), so the served build can be checked against the source.</li>
+   </ul>
+   <p>Honest limits remain: a compromised browser or fake site can abuse an unlocked session, backup plus password compromise exposes all secrets, margin sits in Orderly custody, and there is no independent third-party audit yet.</p>
    <h3>Token and staking</h3>
    <p>The separate QELIUM token was launched on Xeno at contract 0x5a7a538377c4293919d3a5b17acb427c43d91a63. Xeno says you cannot buy or sell on Xeno itself; trading happens on external venues, so verify the contract address before using any venue. Token trading fees and future protocol revenue are planned to fund staking rewards. Staking is not live, no staking contracts are deployed, the stake asset and terms are not published, and rewards are not accruing or being distributed through staking yet. No yield or APR is promised.</p>
    <h3>Risks, honestly</h3>
@@ -952,8 +961,9 @@ footer{color:var(--dim);font-size:12px;padding:28px 0 12px;border-top:1px solid 
    <div class="faq"><b>Is my backup JSON stored on QELIUM's server?</b><p>No. The backup JSON, password and secrets are generated and encrypted in your browser and are not uploaded to QELIUM. The encrypted identity record stays in this browser's localStorage, and the backup file stays wherever you save it. QELIUM's worker only proxies RPC/Orderly requests and cannot authorize an exit. Never send your backup to anyone.</p></div>
    <div class="faq"><b>What if I lose my backup or password?</b><p>If you forget the password, QELIUM cannot reset it or decrypt the backup or browser identity. If you lose both the backup and this browser's identity record, the password alone cannot recreate the keys. Either loss can permanently lock the account.</p></div>
    <div class="faq"><b>What if I lose my device key?</b><p>If the SLH-DSA root secret remains safe, root recovery rotates in a new device key and delegate, then setup must be resumed to link the delegate and add a trading key. Old trading-key revocation is best-effort and may remain unconfirmed until expiry. Keep the single encrypted backup offline; it contains root, device, delegate and trading secrets together.</p></div>
+   <div class="faq"><b>What if qelium.xyz goes down?</b><p>Your funds do not sit on QELIUM's server. Margin is in Orderly under your Quantum Account contract, and contract USDC can only leave with your ML-DSA signature. Download the offline <a href="/recovery.html" download="recovery.html">recovery.html</a> now and keep it with your backup: with backup plus password it signs a contract exit locally, with no QELIUM server involved.</p></div>
    <div class="faq"><b>Can a bot trade for me?</b><p>A bot with the trading key can trade directly through Orderly without QELIUM's password gate. The key is read + trading only and new QELIUM keys expire in 24 hours; if leaked it can trade until expiry or confirmed revocation, but cannot withdraw. Contract exit in QELIUM requires quantum-password ML-DSA authorization verified on-chain by the X Layer precompile.</p></div>
-   <div class="faq"><b>Which markets?</b><p>Nine existing Orderly mainnet markets: OKB, ETH, BTC, SOL, DOGE, XRP, BNB, LINK and AVAX perpetuals. Stocks and TradFi tabs are empty states, not live markets.</p></div>
+   <div class="faq"><b>Which markets?</b><p>Fifteen existing Orderly mainnet markets: OKB, ETH, BTC, SOL, ZEC, HYPE, DOGE, XRP, BNB, LINK, AVAX, NEAR, AAVE, TAO and INJ perpetuals. Stocks and TradFi tabs are empty states, not live markets.</p></div>
    <div class="faq"><b>Where is the QELIUM token?</b><p>The QELIUM token was launched on <a href="https://xeno.cash/token/0x5a7a538377c4293919d3a5b17acb427c43d91a63" target="_blank" rel="noopener noreferrer">Xeno</a>. Contract: <code style="word-break:break-all">0x5a7a538377c4293919d3a5b17acb427c43d91a63</code>. Xeno says you cannot buy or sell on Xeno itself; trading happens on external venues. Always verify this address before trading — similar names and tickers exist.</p></div>
    <div class="faq"><b>Is staking live?</b><p>No. No staking contracts are deployed, deposits are closed, and the stake asset, lock terms, reward rate and distribution schedule are not published. Token trading fees and future protocol revenue are planned to fund rewards; nothing is accruing or being distributed through staking yet, and no yield is promised.</p></div>
    <div class="faq"><b>Is this live trading?</b><p>Yes. QELIUM perpetuals are live on X Layer mainnet (196) with Orderly mainnet market data and real funds. Staking is still not live. Start with a small amount you can afford to lose.</p></div>
@@ -1103,18 +1113,27 @@ const MARKETS=[
  {sym:'PERP_BTC_USDC',name:'BTC',maxLev:10,tick:0.00001},{sym:'PERP_SOL_USDC',name:'SOL',maxLev:10,tick:0.01},
  {sym:'PERP_DOGE_USDC',name:'DOGE',maxLev:10,tick:1},{sym:'PERP_XRP_USDC',name:'XRP',maxLev:10,tick:1},
  {sym:'PERP_BNB_USDC',name:'BNB',maxLev:10,tick:0.001},{sym:'PERP_LINK_USDC',name:'LINK',maxLev:10,tick:0.01},
- {sym:'PERP_AVAX_USDC',name:'AVAX',maxLev:10,tick:0.01}];
+ {sym:'PERP_AVAX_USDC',name:'AVAX',maxLev:10,tick:0.01},{sym:'PERP_ZEC_USDC',name:'ZEC',maxLev:10,tick:0.01},
+ {sym:'PERP_HYPE_USDC',name:'HYPE',maxLev:10,tick:0.01},{sym:'PERP_NEAR_USDC',name:'NEAR',maxLev:10,tick:0.1},
+ {sym:'PERP_AAVE_USDC',name:'AAVE',maxLev:10,tick:0.01},{sym:'PERP_TAO_USDC',name:'TAO',maxLev:10,tick:0.001},
+ {sym:'PERP_INJ_USDC',name:'INJ',maxLev:10,tick:0.01}];
 /* token logos: self-contained brand marks, no external image dependency */
 const TOK_LOGO={
-OKB:`<svg viewBox="0 0 48 48" role="img" aria-label="OKB"><circle cx="24" cy="24" r="24" fill="#000"/><g fill="#fff"><rect x="10" y="10" width="9" height="9"/><rect x="29" y="10" width="9" height="9"/><rect x="10" y="29" width="9" height="9"/><rect x="29" y="29" width="9" height="9"/><rect x="19.5" y="19.5" width="9" height="9"/></g></svg>`,
-BTC:`<svg viewBox="0 0 48 48" role="img" aria-label="Bitcoin"><circle cx="24" cy="24" r="24" fill="#f7931a"/><text x="24" y="34" text-anchor="middle" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#fff" transform="rotate(14 24 24)">₿</text></svg>`,
-ETH:`<svg viewBox="0 0 48 48" role="img" aria-label="Ethereum"><circle cx="24" cy="24" r="24" fill="#627eea"/><g><polygon points="24,7 35,25 24,31 13,25" fill="#fff" opacity=".92"/><polygon points="24,7 24,31 13,25" fill="#c8d4f8"/><polygon points="13,28 24,34 35,28 24,42" fill="#fff" opacity=".92"/><polygon points="13,28 24,34 24,42" fill="#a9bcf2"/></g></svg>`,
-SOL:`<svg viewBox="0 0 48 48" role="img" aria-label="Solana"><circle cx="24" cy="24" r="24" fill="#101218"/><polygon points="15,12 37,12 33,18.5 11,18.5" fill="#00ffa3"/><polygon points="11,20.75 33,20.75 37,27.25 15,27.25" fill="#03e1ff"/><polygon points="15,29.5 37,29.5 33,36 11,36" fill="#dc1fff"/></svg>`,
-DOGE:`<svg viewBox="0 0 48 48" role="img" aria-label="Dogecoin"><circle cx="24" cy="24" r="24" fill="#c2a633"/><circle cx="24" cy="24" r="19.5" fill="none" stroke="#e8d98a" stroke-width="1.6"/><text x="24" y="34" text-anchor="middle" font-family="Georgia,serif" font-size="27" font-weight="700" fill="#fff">Ð</text></svg>`,
-XRP:`<svg viewBox="0 0 48 48" role="img" aria-label="XRP"><circle cx="24" cy="24" r="24" fill="#15181d"/><path d="M13 13c6 0 8 4.5 11 8.2C27 17.5 29 13 35 13c-4.5 5.6-7.4 8.7-8.6 11 1.2 2.3 4.1 5.4 8.6 11-6 0-8-4.5-11-8.2C21 30.5 19 35 13 35c4.5-5.6 7.4-8.7 8.6-11C20.4 21.7 17.5 18.6 13 13z" fill="#fff"/></svg>`,
-BNB:`<svg viewBox="0 0 48 48" role="img" aria-label="BNB"><circle cx="24" cy="24" r="24" fill="#000"/><g fill="#f0b90b"><polygon points="24,7 29,12 24,17 19,12"/><polygon points="24,31 29,36 24,41 19,36"/><polygon points="7,24 12,19 17,24 12,29"/><polygon points="31,24 36,19 41,24 36,29"/><polygon points="24,17.5 30.5,24 24,30.5 17.5,24"/></g></svg>`,
-LINK:`<svg viewBox="0 0 48 48" role="img" aria-label="Chainlink"><circle cx="24" cy="24" r="24" fill="#375bd2"/><polygon points="24,8.5 37.5,16.25 37.5,31.75 24,39.5 10.5,31.75 10.5,16.25" fill="none" stroke="#fff" stroke-width="5.4" stroke-linejoin="round"/></svg>`,
-AVAX:`<svg viewBox="0 0 32 32" role="img" aria-label="Avalanche"><circle cx="16" cy="16" r="16" fill="#E84142"/><path fill="#FFF" d="M11.518 22.75H8.49c-.636 0-.95 0-1.142-.123A.77.77 0 0 1 7 22.025c-.012-.226.145-.503.46-1.055l7.472-13.193c.318-.56.48-.84.682-.944a.77.77 0 0 1 .698 0c.203.104.364.384.682.944l1.536 2.686l.008.014c.343.6.517.906.593 1.226a2.26 2.26 0 0 1 0 1.066c-.076.323-.249.63-.597 1.24l-3.926 6.95l-.01.017c-.346.606-.52.913-.764 1.145a2.3 2.3 0 0 1-.93.54c-.319.089-.675.089-1.387.089zm7.643 0h4.336c.64 0 .962 0 1.154-.126a.77.77 0 0 0 .348-.607c.011-.219-.142-.484-.443-1.005l-.032-.054l-2.172-3.722l-.025-.042c-.305-.517-.46-.778-.657-.879a.76.76 0 0 0-.693 0c-.2.104-.36.377-.678.925l-2.165 3.722l-.007.013c-.317.548-.476.821-.464 1.046a.78.78 0 0 0 .348.606c.188.123.51.123 1.15.123"/></svg>`,
+OKB:`<img src="/tokens/OKB.png" alt="OKB" width="48" height="48" loading="lazy">`,
+BTC:`<img src="/tokens/BTC.png" alt="BTC" width="48" height="48" loading="lazy">`,
+ETH:`<img src="/tokens/ETH.png" alt="ETH" width="48" height="48" loading="lazy">`,
+SOL:`<img src="/tokens/SOL.png" alt="SOL" width="48" height="48" loading="lazy">`,
+DOGE:`<img src="/tokens/DOGE.png" alt="DOGE" width="48" height="48" loading="lazy">`,
+XRP:`<img src="/tokens/XRP.png" alt="XRP" width="48" height="48" loading="lazy">`,
+BNB:`<img src="/tokens/BNB.png" alt="BNB" width="48" height="48" loading="lazy">`,
+LINK:`<img src="/tokens/LINK.png" alt="LINK" width="48" height="48" loading="lazy">`,
+AVAX:`<img src="/tokens/AVAX.png" alt="AVAX" width="48" height="48" loading="lazy">`,
+ZEC:`<img src="/tokens/ZEC.png" alt="ZEC" width="48" height="48" loading="lazy">`,
+HYPE:`<img src="/tokens/HYPE.png" alt="HYPE" width="48" height="48" loading="lazy">`,
+NEAR:`<img src="/tokens/NEAR.png" alt="NEAR" width="48" height="48" loading="lazy">`,
+AAVE:`<img src="/tokens/AAVE.png" alt="AAVE" width="48" height="48" loading="lazy">`,
+TAO:`<img src="/tokens/TAO.png" alt="TAO" width="48" height="48" loading="lazy">`,
+INJ:`<img src="/tokens/INJ.png" alt="INJ" width="48" height="48" loading="lazy">`,
 '1000PEPE':`<svg viewBox="0 0 48 48" role="img" aria-label="PEPE"><circle cx="24" cy="24" r="24" fill="#3d8130"/><ellipse cx="24" cy="28" rx="15" ry="12" fill="#8fbf5f"/><circle cx="16" cy="17" r="6.5" fill="#8fbf5f"/><circle cx="32" cy="17" r="6.5" fill="#8fbf5f"/><circle cx="16" cy="17" r="3.4" fill="#fff"/><circle cx="32" cy="17" r="3.4" fill="#fff"/><circle cx="16.8" cy="17.6" r="1.7" fill="#17240f"/><circle cx="31.2" cy="17.6" r="1.7" fill="#17240f"/><path d="M14 31c3.5 3.4 16.5 3.4 20 0" fill="none" stroke="#2c5a20" stroke-width="2.4" stroke-linecap="round"/><circle cx="12.5" cy="27" r="1.4" fill="#2c5a20"/><circle cx="35.5" cy="27" r="1.4" fill="#2c5a20"/></svg>`,
 WIF:`<svg viewBox="0 0 48 48" role="img" aria-label="dogwifhat"><circle cx="24" cy="24" r="24" fill="#e8dcc8"/><ellipse cx="24" cy="29" rx="13" ry="11" fill="#c89b6d"/><polygon points="12,24 9,13 19,19" fill="#b5854f"/><polygon points="36,24 39,13 29,19" fill="#b5854f"/><path d="M11 21c1-8 7-13 13-13s12 5 13 13c-8-2.6-18-2.6-26 0z" fill="#e58bb1"/><rect x="10" y="19.5" width="28" height="4.6" rx="2.3" fill="#d96f9e"/><circle cx="18.5" cy="29" r="1.9" fill="#241a10"/><circle cx="29.5" cy="29" r="1.9" fill="#241a10"/><ellipse cx="24" cy="34.5" rx="3.2" ry="2.3" fill="#241a10"/><path d="M24 36.8v2.4M20.5 40.5c2 1.4 5 1.4 7 0" fill="none" stroke="#7a5a36" stroke-width="1.8" stroke-linecap="round"/></svg>`};
 const escHtml=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

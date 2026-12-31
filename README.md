@@ -27,6 +27,13 @@ QELIUM is a quantum-gated perpetual trading platform built on existing Orderly m
 - `site/` — web app (single-page, English/中文)
 - `worker-src.js` — Cloudflare Pages worker: RPC/Orderly proxy allowlist, rate limits, security headers. No relayer, no faucet.
 
+## Verify it yourself
+
+- Contracts verified on Sourcify (exact match, chain 196) — see [TRUST.md](TRUST.md)
+- Offline recovery single file: `site/recovery.html` / https://qelium.xyz/recovery.html
+- Deployed build SHA-256 hashes: [TRUST.md](TRUST.md) and https://qelium.xyz/build-hashes.json
+- Backup JSON is never uploaded to QELIUM; decryption/signing happen in the browser.
+
 ## Honest limits
 
 - Margin sits in Orderly custody; QELIUM controls account ownership and the withdrawal path, not Orderly's vault.

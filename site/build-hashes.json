@@ -1,0 +1,19 @@
+{
+  "project": "QELIUM Perp",
+  "chainId": 196,
+  "factory": "0x30d508fB4432E445cd5459e102a8A1e412059812",
+  "sourcify": {
+    "factory": "exact_match",
+    "quantumAccountExample": "0x3551f75f9b5073543A59843C89e793e26D2DBcA0",
+    "quantumAccount": "exact_match"
+  },
+  "github": "https://github.com/QeliumXYZ/qelium-perp",
+  "sha256": {
+    "index.html": "219890aafd86ef0a803156e46ca09a895907cff1af17a8a0e437cf93fc660af6",
+    "i18n.js": "e23df3a0cedb8eedeccf9f8d17ac7a7187e4bc235f7e779beabb89bcf284b7d7",
+    "qelium-live.js": "7e8978794849025f95bec9adf8910c66a8d45cdda6f1c6752dad60f5e73973f6",
+    "recovery.html": "4dbb33a29c7a3ee6b74e6eb3526828033ccbfff02a18a9a046397d6d2a49d63a",
+    "_worker.js": "6a0d265acd80b8db758c8df965081eee251b45b4b2e50948983e26bf1de23c6c",
+    "404.html": "b1ed1850c6f4a21aac3e0a856196f6765954becfcdfe1ab55b5f2087ccaea1d9"
+  }
+}
