@@ -10,7 +10,7 @@ const FACTORY = '0x30d508fB4432E445cd5459e102a8A1e412059812';
 const ORDERLY = 'https://api.orderly.org';
 
 const SECURITY_HEADERS = {
-  'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self' data:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'",
+  'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.geckoterminal.com https://rpc.xlayer.tech; font-src 'self' data:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'",
   'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
   'X-Content-Type-Options': 'nosniff',
   'Referrer-Policy': 'no-referrer',
@@ -25,13 +25,51 @@ function secure(response, request) {
   const host = new URL(request.url).hostname;
   if (host.endsWith('.pages.dev')) headers.set('X-Robots-Tag', 'noindex, nofollow');
   const path = new URL(request.url).pathname;
-  if (path.startsWith('/api/')) headers.set('Cache-Control', 'no-store');
+  if (path === '/recovery' || path.startsWith('/recovery.') || path.startsWith('/recovery/'))
+    headers.set('X-Robots-Tag', 'noindex, nofollow');
+  if (path.startsWith('/api/') && !path.startsWith('/api/gecko/')) headers.set('Cache-Control', 'no-store');
   else if (path === '/' || CLEAN_ROUTES.has(path) || path.endsWith('.html') || path.endsWith('.js'))
     headers.set('Cache-Control', 'no-cache');
   return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
 }
 const json = (o, status = 200) => new Response(JSON.stringify(o),
   { status, headers: { 'Content-Type': 'application/json' } });
+
+/* Per-route title/canonical/OG for crawlers: the SPA shell is identical
+   for every clean route, so without this every route canonicalizes to
+   the home page in static HTML. String replaces are anchored to the
+   exact head tags in index.html; values are static, no user input. */
+const ROUTE_META = {
+  '/trade': { title: 'Trade — QELIUM Perp',
+    desc: 'Trade perpetuals and spot on X Layer mainnet with quantum-password ML-DSA authorization before QELIUM releases orders.' },
+  '/markets': { title: 'Markets — QELIUM Perp',
+    desc: '30 perpetual markets on Orderly mainnet under broker qelium, live on X Layer mainnet (196) with real funds.' },
+  '/docs': { title: 'Docs — QELIUM Perp',
+    desc: 'How QELIUM Perp works: quantum identity, ML-DSA-signed intents, Orderly execution, deposits and withdrawals on X Layer mainnet.' },
+  '/staking': { title: 'Staking — QELIUM Perp',
+    desc: 'QELIUM staking is not live yet. No staking contract is deployed and nothing is accruing or being distributed through staking.' },
+  '/quantum': { title: 'Quantum Gate — QELIUM Perp',
+    desc: 'The QELIUM quantum gate: ML-DSA-65 device key, SLH-DSA root recovery, and password authorization before orders are released.' },
+  '/profile': { title: 'Profile — QELIUM Perp',
+    desc: 'Your QELIUM Quantum Account: identity, balances, deposit and withdraw on X Layer mainnet.' },
+};
+async function injectRouteMeta(response, path) {
+  const meta = ROUTE_META[path];
+  if (!meta || response.status !== 200) return response;
+  if (!(response.headers.get('content-type') || '').includes('text/html')) return response;
+  const url = 'https://qelium.xyz' + path;
+  let html = await response.text();
+  html = html
+    .replace(/<title>[^<]*<\/title>/, () => '<title>' + meta.title + '</title>')
+    .replace(/<link rel="canonical" href="[^"]*">/, () => '<link rel="canonical" href="' + url + '">')
+    .replace(/<meta property="og:title" content="[^"]*">/, () => '<meta property="og:title" content="' + meta.title + '">')
+    .replace(/<meta property="og:description" content="[^"]*">/, () => '<meta property="og:description" content="' + meta.desc + '">')
+    .replace(/<meta property="og:url" content="[^"]*">/, () => '<meta property="og:url" content="' + url + '">')
+    .replace(/<meta name="twitter:title" content="[^"]*">/, () => '<meta name="twitter:title" content="' + meta.title + '">')
+    .replace(/<meta name="twitter:description" content="[^"]*">/, () => '<meta name="twitter:description" content="' + meta.desc + '">')
+    .replace(/<meta name="description" content="[^"]*">/, () => '<meta name="description" content="' + meta.desc + '">');
+  return new Response(html, { status: response.status, headers: response.headers });
+}
 
 const MAX_PROXY_BODY = 32768;
 async function proxy(request, target) {
@@ -141,6 +179,8 @@ const ORDERLY_ALLOW = [
   [/^\/v1\/positions$/, ['GET']],
   [/^\/v1\/orders$/, ['GET']],
   [/^\/v1\/order$/, ['POST', 'DELETE']],
+  [/^\/v1\/algo\/orders$/, ['GET']],
+  [/^\/v1\/algo\/order$/, ['POST', 'DELETE']],
   [/^\/v1\/settle_nonce$/, ['GET']],
   [/^\/v1\/delegate_settle_pnl$/, ['POST']],
   [/^\/v1\/withdraw_nonce$/, ['GET']],
@@ -149,10 +189,65 @@ const ORDERLY_ALLOW = [
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    // www and apex are different origins (localStorage identity would
+    // split); canonical host is the apex, path + query preserved.
+    if (url.hostname === 'www.qelium.xyz') {
+      const to = new URL(request.url);
+      to.protocol = 'https:'; to.hostname = 'qelium.xyz'; to.port = '';
+      return secure(Response.redirect(to.toString(), 301), request);
+    }
     let response;
     if (url.pathname === '/api/health') {
       if (request.method !== 'GET') response = json({ ok: false, error: 'method not allowed' }, 405);
       else response = json({ ok: true, chainId: CHAIN_ID, mainnetLive: true, factory: FACTORY, broker: 'qelium' });
+    }
+    // Spot test chart/trades: allowlisted GeckoTerminal pool data proxy.
+    else if (url.pathname.startsWith('/api/gecko/')) {
+      const path = url.pathname.slice(11);
+      if (request.method !== 'GET') response = json({ ok: false, error: 'method not allowed' }, 405);
+      else if (!sameOrigin(request))
+        response = json({ ok: false, error: 'cross-origin not allowed' }, 403);
+      else if (!/^networks\/x-layer\/pools\/0x[0-9a-fA-F]{40,64}\/(ohlcv\/(minute|hour|day)|trades)$/.test(path))
+        response = json({ ok: false, error: 'gecko path not allowed' }, 403);
+      else if (proxyRateLimited(request, 'gecko', 300))
+        response = json({ ok: false, error: 'rate limited' }, 429);
+      else {
+        // Validate query values, not just keys: aggregate/limit are small
+        // bounded integers, currency/token are fixed enums. Anything else
+        // (or an unknown parameter) is rejected instead of proxied.
+        const GECKO_Q = { aggregate: /^(1|5|15)$/, limit: /^([1-9]|[1-9][0-9]|100)$/,
+          currency: /^(token|usd)$/, token: /^(base|quote)$/ };
+        let badQ = null;
+        for (const [k, v] of url.searchParams)
+          if (!GECKO_Q[k] || !GECKO_Q[k].test(v)) { badQ = k; break; }
+        if (badQ) response = json({ ok: false, error: 'gecko query not allowed: ' + badQ }, 400);
+        else {
+        const q = new URLSearchParams();
+        for (const k of ['aggregate', 'limit', 'currency', 'token'])
+          if (url.searchParams.get(k)) q.set(k, url.searchParams.get(k));
+        const target = 'https://api.geckoterminal.com/api/v2/' + path + (q.size ? '?' + q : '');
+        // GeckoTerminal free tier rate-limits hard (429 from shared
+        // Cloudflare egress observed live). Keep pool data at the edge for
+        // 24h, serve fresh (<2 min) directly, otherwise refetch and fall
+        // back to the stale copy on any upstream failure — chart/trades
+        // must not go empty because of a 429.
+        const cache = caches.default, cacheKey = new Request(target);
+        const cached = await cache.match(cacheKey);
+        const age = cached ? (Date.now() - Date.parse(cached.headers.get('date') || 0)) / 1000 : Infinity;
+        if (cached && age < 120) response = cached;
+        else {
+          try { response = await proxy(request, target); } catch { response = null; }
+          if (response && response.ok) {
+            const h = new Headers(response.headers);
+            h.set('Cache-Control', 'public, max-age=86400');
+            h.set('date', new Date().toUTCString());
+            response = new Response(response.body, { status: response.status, headers: h });
+            await cache.put(cacheKey, response.clone());
+          } else if (cached) response = cached;
+          else if (!response) response = json({ ok: false, error: 'gecko unavailable' }, 502);
+        }
+        }
+      }
     }
     // Browser CORS: proxy RPC + Orderly mainnet.
     else if (url.pathname === '/api/rpc') {
@@ -177,8 +272,8 @@ export default {
     } else if (CLEAN_ROUTES.has(url.pathname)) {
       // Clean URL (no #): serve the SPA shell; client router reads pathname.
       const assetUrl = new URL(request.url); assetUrl.pathname = '/'; assetUrl.search = '';
-      response = await env.ASSETS.fetch(new Request(assetUrl.toString(),
-        { method: request.method, headers: request.headers }));
+      response = await injectRouteMeta(await env.ASSETS.fetch(new Request(assetUrl.toString(),
+        { method: request.method, headers: request.headers })), url.pathname);
     } else response = await env.ASSETS.fetch(request);
     return secure(response, request);
   }

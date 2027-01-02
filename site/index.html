@@ -21,8 +21,8 @@ try{if(typeof window.webkit==='undefined')window.webkit={messageHandlers:{}}}cat
 <meta property="og:title" content="QELIUM Perp — Perpetual trading, secured post-quantum">
 <meta property="og:description" content="Quantum-gated perpetuals on existing Orderly mainnet markets. Live on X Layer mainnet (196) with real funds. Quantum password required before QELIUM releases orders.">
 <meta property="og:url" content="https://qelium.xyz/">
-<meta property="og:image" content="https://qelium.xyz/og-qelium-mainnet-quantum-20261231b.jpg">
-<meta property="og:image:secure_url" content="https://qelium.xyz/og-qelium-mainnet-quantum-20261231b.jpg">
+<meta property="og:image" content="https://qelium.xyz/og-qelium-20270101b.jpg">
+<meta property="og:image:secure_url" content="https://qelium.xyz/og-qelium-20270101b.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -31,8 +31,8 @@ try{if(typeof window.webkit==='undefined')window.webkit={messageHandlers:{}}}cat
 <meta name="twitter:site" content="@qeliumts">
 <meta name="twitter:title" content="QELIUM Perp — Perpetual trading, secured post-quantum">
 <meta name="twitter:description" content="Quantum-gated perpetuals on existing Orderly mainnet markets. Live on X Layer mainnet (196) with real funds. Quantum password required before QELIUM releases orders.">
-<meta name="twitter:image" content="https://qelium.xyz/og-qelium-mainnet-quantum-20261231b.jpg">
-<meta itemprop="image" content="https://qelium.xyz/og-qelium-mainnet-quantum-20261231b.jpg">
+<meta name="twitter:image" content="https://qelium.xyz/og-qelium-20270101b.jpg">
+<meta itemprop="image" content="https://qelium.xyz/og-qelium-20270101b.jpg">
 <meta name="twitter:image:alt" content="QELIUM Perp — Perpetual trading, secured post-quantum. Live on X Layer mainnet (196) with real funds; margin sits in Orderly custody.">
 <style>
 :root{
@@ -303,6 +303,23 @@ input[type=range]{width:100%;accent-color:var(--teal);height:26px;cursor:pointer
 .btn-main.long{background:var(--green);color:#08130c}
 .btn-main.short{background:var(--red);color:#170808}
 .btn-main:disabled{opacity:.5}
+.tpsl-box{margin-top:18px;border:1px solid var(--line);border-radius:6px;padding:14px}
+.tpsl-box .tpsl-head{display:flex;align-items:center;gap:9px;cursor:pointer;font-size:13px;font-weight:700}
+.tpsl-box .tpsl-head input{width:16px;height:16px;accent-color:var(--teal);flex:none}
+.tpsl-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tpsl-grid>*{min-width:0}
+.tpsl-grid .input-row{gap:8px}
+.tpsl-grid .input-row input{width:100%;font-family:var(--mono);font-size:19px}
+.tpsl-grid .input-row input::placeholder{font-size:13px;color:var(--dim)}
+.tpsl-grid .input-row span{flex:none}
+.tpsl-grid .field label{gap:8px;letter-spacing:.1em}
+.tpsl-grid .field label span{white-space:nowrap;font-size:10px}
+.amount-modal .tpsl-grid .input-row input{font-size:19px}
+.tpsl-grid .field{margin-top:12px}
+@media(max-width:420px){.tpsl-grid{grid-template-columns:1fr}}
+.pos-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.tpsl-cell{font-family:var(--mono);font-size:12px;white-space:nowrap}
+.tpsl-cell .tp{color:var(--green)} .tpsl-cell .sl{color:var(--red)}
 .note{font-size:11px;color:var(--dim);text-align:center;margin-top:11px;line-height:1.6}
 /* ---------- order book ---------- */
 #orderPanel{position:relative;z-index:2;background:var(--card)}
@@ -583,6 +600,383 @@ footer{color:var(--dim);font-size:12px;padding:28px 0 12px;border-top:1px solid 
 
 @keyframes qspin{to{transform:rotate(360deg)}}
 @keyframes qpulse{0%,100%{opacity:.65}50%{opacity:1}}
+
+/* ---------- spot test ---------- */
+.mode-seg{max-width:340px;margin:2px auto 18px;border-radius:99px;padding:4px;background:var(--card);gap:4px}
+.mode-seg button{border-radius:99px;padding:10px}
+.mode-seg button:first-child{border-right:0}
+.mode-seg button.active{background:var(--tx);color:#111110}
+/* ---------- spot circuitx-style ---------- */
+.spot-wrap{margin:0 0 18px}
+.spot-headbar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:14px 18px;margin-bottom:10px}
+.spot-pair{appearance:none;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='7'%3E%3Cpath d='M1 1l4.5 4.5L10 1' stroke='%238a8578' fill='none' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 2px center;border:0;padding:0 20px 0 0;font-family:var(--serif);font-size:23px;line-height:1.1;color:var(--tx);cursor:pointer;outline:0}
+.spot-pair option{background:#171612;color:var(--tx);font-family:sans-serif;font-size:15px}
+.spot-pairwrap{position:relative;display:block}
+.spot-pairbtn{display:flex;align-items:center;gap:2px;font-family:var(--serif);font-size:23px;line-height:1.1;color:var(--tx);cursor:pointer;padding:0;text-align:left}
+.spot-pairbtn[aria-expanded="true"] .sym-chev{transform:rotate(180deg);color:var(--teal)}
+.spot-drop{top:calc(100% + 10px);left:-64px;width:min(520px,calc(100vw - 28px))}
+.spot-drop .tok.md{width:26px;height:26px;margin-right:8px;vertical-align:-7px;border-radius:50%}
+.spot-drop .cat-badge{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;margin-right:8px;vertical-align:-7px;border-radius:50%;background:#171612;color:var(--teal);font-weight:800;font-size:13px}
+.spot-headbar{position:relative;z-index:5}
+.spot-sym .sym-badge img{width:100%;height:100%;display:block;object-fit:cover}
+.spot-sym .sym-badge{background:#171612;color:var(--teal);font-weight:800;font-size:18px}
+.spot-bigprice{font-family:var(--serif);font-size:34px;line-height:1}
+.spot-stat label{display:block;font-size:9.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.spot-stat b{font-family:var(--mono);font-size:13px;font-weight:500}
+.spot-test{margin-left:auto;font-size:10px;font-weight:800;letter-spacing:.16em;color:var(--teal);border:1px solid var(--teal2);border-radius:99px;padding:5px 10px}
+.spot-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px 320px;gap:10px;align-items:start}
+.spot-grid .card{padding:16px}
+.spot-chart-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.spot-chart-head h3{font-size:15px}
+.spot-live{font-size:10px;font-weight:800;letter-spacing:.14em;color:var(--green)}
+.spot-live:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:6px}
+.spot-tfs{margin-left:auto;display:flex;gap:5px}
+.spot-tfs button{border:1px solid var(--line2);border-radius:99px;padding:4px 11px;font-family:var(--mono);font-size:11px;color:var(--mut)}
+.spot-tfs button.active{background:rgba(201,164,92,.14);border-color:var(--teal);color:var(--teal)}
+#spotChart{width:100%;height:380px;display:block;margin-top:12px}
+.spot-src{color:var(--dim);font-size:11px;margin-top:8px;line-height:1.5}
+.spot-tabs{display:flex;gap:0;border-bottom:1px solid var(--line);margin:-4px 0 10px}
+.spot-tabs button{flex:1;padding:9px 4px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);border-bottom:2px solid transparent}
+.spot-tabs button.active{color:var(--tx);border-bottom-color:var(--teal)}
+.spot-book{font-family:var(--mono);font-size:12px;font-variant-numeric:tabular-nums}
+.spot-book .r{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,.85fr);gap:12px;padding:3.5px 4px;position:relative;align-items:baseline}
+.spot-book .r span{position:relative;z-index:1;min-width:0;white-space:nowrap}
+.spot-book .r span:nth-of-type(1){text-align:left}
+.spot-book .r span:nth-of-type(2),.spot-book .r span:nth-of-type(3){text-align:right;color:var(--mut)}
+.spot-book .r i{position:absolute;top:0;right:0;bottom:0;opacity:.13;pointer-events:none}
+.spot-book .ask i{background:var(--red)}.spot-book .bid i{background:var(--green)}
+.spot-book .hd{color:var(--dim);font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.spot-book .mid{text-align:center;font-family:var(--serif);font-size:20px;padding:8px 0;border-block:1px solid var(--line);margin:5px 0}
+.spot-empty{color:var(--dim);font-size:12.5px;line-height:1.6;padding:14px 2px}
+.spot-side{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line2);border-radius:8px;overflow:hidden;margin-bottom:14px}
+.spot-side button{padding:12px;font-weight:800;font-size:14px;color:var(--mut);background:#121110}
+.spot-side button.buy.active{background:rgba(63,174,106,.18);color:var(--green)}
+.spot-side button.sell.active{background:rgba(217,83,79,.16);color:var(--red)}
+.spot-box{background:#171612;border:1px solid var(--line);border-radius:12px;padding:14px}
+.spot-box:focus-within{border-color:var(--teal2)}
+.spot-box label{display:block;font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+.spot-row{display:flex;align-items:center;gap:10px}
+.spot-row input{flex:1;min-width:0;background:none;border:0;outline:0;font-family:var(--serif);font-size:30px;line-height:1;color:var(--tx)}
+.spot-row input::placeholder{color:#4c483e}
+.spot-unit{flex:none;font-weight:800;font-size:13px;color:var(--teal)}
+.spot-recv{display:flex;justify-content:space-between;gap:10px;margin-top:12px;font-size:13px;color:var(--mut)}
+.spot-recv b{font-family:var(--mono);color:var(--tx);font-weight:500;text-align:right}
+.spot-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;font-size:12px;color:var(--dim)}
+.spot-slips{display:flex;gap:6px;align-items:center}
+.spot-slips button{border:1px solid var(--line2);border-radius:99px;padding:5px 10px;font-family:var(--mono);font-size:11.5px;color:var(--mut)}
+.spot-slips button.active{background:rgba(201,164,92,.14);border-color:var(--teal);color:var(--teal)}
+.spot-slips input{width:50px;background:#171612;border:1px solid var(--line2);border-radius:99px;padding:5px 8px;font-family:var(--mono);font-size:11.5px;outline:0;text-align:center}
+.spot-info{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:12.5px;color:var(--mut);line-height:1.6;min-height:44px}
+.spot-btn{width:100%;margin-top:14px;padding:16px;border-radius:10px;background:var(--green);color:#0b120d;font-weight:800;font-size:15px}
+.spot-btn.sell{background:var(--red);color:#160c0c}
+.spot-btn:disabled{opacity:.55}
+.spot-note{text-align:center;color:var(--dim);font-size:11.5px;line-height:1.65;margin-top:12px}
+.spot-note b{color:var(--teal)}
+@media(max-width:1180px){.spot-grid{grid-template-columns:minmax(0,1fr) 290px}.spot-bookcard{grid-column:1/-1;order:3}}
+@media(max-width:760px){.spot-grid{grid-template-columns:minmax(0,1fr)}.spot-panelcard{order:2}.spot-bookcard{order:3;padding:14px 12px}#spotChart{height:260px}.spot-bigprice{font-size:28px}.spot-headbar{gap:10px;padding:12px 14px}.spot-test{margin-left:0}.spot-book{font-size:11.5px}.spot-book .r{gap:10px;padding:4px 2px}.spot-book .hd{font-size:9.5px;letter-spacing:.06em}}
+
+/* ---------- audit fix 2027-01-02 ---------- */
+/* (2)(9) keybox labels never shrink/overlap values; label never breaks mid-word */
+.keybox label{flex:none;white-space:nowrap}
+.keybox>div>*:last-child{min-width:0;overflow-wrap:anywhere}
+.keybox .val,.keybox .mono{flex:1;min-width:0}
+.amount-modal .keybox label{flex:none;overflow-wrap:normal}
+/* (1) modal CTA non-sticky on small screens so it never covers fields;
+   fade hint at modal bottom edge signals more content below */
+@media(max-width:640px){
+ .modal>.btn-main{position:static;box-shadow:none;margin-top:18px}
+ .modal{scroll-padding-bottom:24px;padding-bottom:34px}
+ .overlay .modal{box-shadow:inset 0 -26px 22px -18px rgba(201,164,92,.35)}
+}
+/* (3) markets: hide secondary columns <640, Trade stays visible, no h-scroll */
+@media(max-width:639px){
+ #page-markets .hide-xs{display:none}
+ #page-markets .scrollx table{min-width:0}
+ #page-markets th,#page-markets td{padding:11px 6px}
+ #page-markets td:first-child b{white-space:nowrap}
+ #page-markets td{font-size:12.5px}
+ #page-markets .tok.md{width:24px;height:24px;margin-right:7px}
+ #page-markets .btn.sm{padding:7px 10px}
+ @media(max-width:479px){#page-markets .hide-xxs{display:none}}
+}
+/* (4) positions tabs fade edge + smaller labels @360 */
+#posTabs{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+@media(max-width:639px){#posTabs{gap:14px}#posTabs button{font-size:10.5px;letter-spacing:.07em;padding:10px 0}}
+/* (5) stale pill wraps instead of clipping */
+#liveTag{white-space:normal;line-height:1.45;max-width:100%}
+/* (6) mobile trade: order panel right after chart, explainer last */
+@media(max-width:639px){
+ .trade-grid{display:flex;flex-direction:column}
+ .trade-grid>.grid{display:contents}
+ .trade-grid>.grid:first-child>*:nth-child(1){order:1}
+ .trade-grid>.grid:nth-child(2)>*:nth-child(1){order:2}
+ .trade-grid>.grid:first-child>*:nth-child(2){order:3}
+ .trade-grid>.grid:nth-child(2)>*:nth-child(2){order:4}
+ .trade-grid>.grid:first-child>*:nth-child(3){order:5}
+}
+/* (7) small text floors */
+.stat label,.kpi label,th,.spot-stat label,.stake-status label,.qr-key small{font-size:10px}
+.logo small{font-size:10px;letter-spacing:.3em}
+@media(max-width:639px){
+ nav.rail button{font-size:9.5px;letter-spacing:.05em}
+ .mkt-table th{font-size:10px}
+ .spot-book .hd{font-size:10px}
+ .qr-node span:last-child{font-size:10px;letter-spacing:.04em}
+ .sym-sub{font-size:10px}
+}
+/* (8) spot headbar fixed stat grid */
+.spot-headbar{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(120px,auto) minmax(84px,auto) minmax(150px,auto);align-items:center;gap:12px 22px}
+.spot-bigprice{min-width:120px}
+.spot-stat{min-width:0}.spot-stat b{white-space:nowrap}
+@media(max-width:760px){
+ .spot-headbar{grid-template-columns:minmax(0,1fr) auto;gap:10px 16px}
+ .spot-headbar>.spot-sym{grid-column:1/-1}
+ .spot-bigprice{min-width:0}
+}
+/* (10) landing rows/stats do not break */
+.mkt-row .nm{white-space:nowrap}
+.hstat b{white-space:nowrap}
+@media(max-width:639px){.hstat b{font-size:26px}.hstat{padding:20px 14px 18px 0}.hstat+.hstat{padding-left:14px}
+ .qr-top{flex-wrap:wrap;gap:6px 14px;letter-spacing:.12em}}
+/* (11) long addresses mono + wrap anywhere */
+.doc code,.faq code,.step code,code.addr{font-family:var(--mono);font-size:.92em;overflow-wrap:anywhere;word-break:break-all}
+/* (12) iOS zoom: small inputs >=16px on mobile; larger tap targets */
+@media(max-width:639px){
+ #qPassword,#qPassword2,#quantumAuthPassword,.search input,.mkt-search input,
+ .spot-slips input,.backup-text,input[type="password"]{font-size:16px}
+ .spot-slips input{width:64px;padding:8px}
+}
+footer a{padding:8px 2px}
+.footer-token button,.footer-token a{padding:8px 4px}
+.spot-tfs button{padding:8px 12px}
+.tf button{padding:9px 11px}
+.fav-star{padding:8px 8px 8px 2px}
+/* toast above bottom nav on mobile; withdraw Close sticky */
+@media(max-width:1023px){#toast{top:auto;bottom:calc(92px + env(safe-area-inset-bottom))}}
+.wp-close{position:sticky;bottom:0;background:var(--card2)}
+/* spot impact line */
+.spot-impact{margin-top:10px;font-size:12.5px;color:var(--mut);line-height:1.55;min-height:18px}
+.spot-impact b{font-family:var(--mono);color:var(--tx);font-weight:500}
+.spot-impact.warn{color:var(--amber);border:1px solid rgba(201,164,92,.5);border-radius:8px;padding:9px 11px}
+.spot-impact.block{color:#f0b3b0;border:1px solid var(--red);border-radius:8px;padding:9px 11px}
+
+/* ---------- audit2 UI fix 2027-01-02 ---------- */
+/* #26 dim naik untuk teks fungsional; placeholder spot terbaca */
+:root{--dim:#8a8474}
+.spot-row input::placeholder{color:#6f6a5e}
+/* #25 CTA utama gold (Connect tetap putih; long/short tetap hijau/merah) */
+.btn.primary{background:var(--teal);color:#171207;border-color:var(--teal)}
+.btn.primary:hover{background:#d9b877;color:#171207}
+.btn-main:not(.long):not(.short){background:var(--teal);color:#171207}
+.btn-main:not(.long):not(.short):hover{background:#d9b877}
+.mode-seg button.active{background:var(--teal);color:#171207}
+/* #10 chips: fade tepi 24px (terverifikasi ada, diperkuat + prefix) & tinggi 36 */
+.chips{-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);
+ mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
+.chip{height:36px;display:inline-flex;align-items:center;padding:0 20px}
+/* #9 marketbar perp = card seperti headbar spot + label Mark (USDC) */
+.marketbar{background:var(--card);border:1px solid var(--line);border-radius:6px;
+ padding:14px 18px;margin-top:12px;align-items:center}
+.marketbar .price-stat{padding-bottom:0}
+.marketbar .price-stat label{margin-bottom:2px}
+@media(max-width:639px){
+ .marketbar{grid-template-columns:1fr 1fr;padding:14px;gap:12px 16px}
+ .marketbar .sym{grid-column:1/-1}
+ .marketbar .price-stat{grid-column:1/-1}
+ .marketbar .stat{text-align:left}
+}
+/* #3 headbar spot: label Price (quote), grid rapi, venue boleh wrap pendek */
+.spot-headbar{grid-template-columns:minmax(0,1fr) auto auto auto}
+.spot-price-stat{text-align:right}
+.spot-stat label{margin-bottom:4px}
+.spot-stat b{line-height:1.35}
+@media(max-width:760px){
+ .spot-headbar{grid-template-columns:1fr 1fr 1fr;gap:12px 14px;padding:14px}
+ .spot-headbar>.spot-sym{grid-column:1/-1}
+ .spot-price-stat{text-align:left}
+ .spot-bigprice{font-size:23px;overflow-wrap:anywhere}
+ .spot-stat b{white-space:normal;font-size:12px}
+ .spot-stat label{letter-spacing:.06em;white-space:nowrap}
+}
+/* radius samakan: spot-box 8, spot-side 4, spot-info 8 */
+.spot-box{border-radius:8px}
+.spot-side{border-radius:4px}
+.spot-info{border-radius:8px;margin-top:12px}
+.spot-side button.sell.active{background:rgba(217,83,79,.22)}
+/* spot quick/balance (elemen fitur baru) */
+.spot-quick button{min-height:36px;padding:8px 2px;font-size:11px;line-height:1.3}
+.pcts button:disabled{opacity:.38;cursor:not-allowed}
+.pcts button:hover:not(:disabled){border-color:var(--teal2);color:var(--teal)}
+.spot-bal{margin-top:8px;font-size:11.5px}
+.spot-bal b{color:var(--mut);font-weight:500;text-align:right;overflow-wrap:anywhere}
+.spot-recv{margin-top:12px}
+.spot-meta{margin-top:12px}
+/* #5 impact kosong tidak menyisakan lubang */
+.spot-impact:empty{display:none}
+/* #4 slippage chip/input sama tinggi 32 + suffix % */
+.spot-slips button{height:32px;padding:0 10px;display:inline-flex;align-items:center}
+.slip-in{display:inline-flex;align-items:center;gap:2px;height:32px;background:#171612;
+ border:1px solid var(--line2);border-radius:99px;padding:0 10px 0 12px;
+ font-family:var(--mono);font-size:11.5px;color:var(--dim)}
+.slip-in:focus-within{border-color:var(--teal2)}
+.spot-slips .slip-in input{width:34px;height:100%;background:none;border:0;border-radius:0;
+ padding:0;text-align:right;line-height:1}
+@media(max-width:639px){
+ .spot-slips{gap:5px}
+ .spot-slips button{padding:0 8px}
+ .spot-slips .slip-in input{width:42px;padding:0}
+}
+/* #6 CTA spot radius 4 tinggi 52, hijau/merah tidak neon */
+.spot-btn{height:52px;padding:0 16px;border-radius:4px;margin-top:12px;
+ background:#2e8a56;color:#f2fff6}
+.spot-btn.sell{background:#b84a46;color:#fff5f4}
+.spot-btn:hover:not(:disabled){filter:brightness(1.08)}
+.spot-src{color:var(--mut);font-size:11.5px}
+/* #11 panel perp padding 16, input berkotak radius 8, type = underline tab */
+.panel{padding:16px}
+.input-row{background:#171612;border:1px solid var(--line);border-radius:8px;
+ padding:10px 12px;align-items:center;gap:10px}
+.input-row:focus-within{border-color:var(--teal2)}
+.seg.type{border:0;border-radius:0;border-bottom:1px solid var(--line);margin-bottom:4px}
+.seg.type button{padding:10px;font-size:11px}
+.seg.type button:first-child{border-right:0}
+.seg.type button.active{background:none;color:var(--tx);box-shadow:inset 0 -2px 0 var(--teal)}
+.summary b:not(.num){font-family:var(--sans);color:var(--mut)}
+/* #13 book perp header kolom + subtitle baris sendiri */
+.book-title{font-size:15px;margin-bottom:4px}
+.book-sub{color:var(--mut);font-size:11.5px;line-height:1.55;margin-bottom:10px}
+.book-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);
+ gap:8px;padding:4px 2px;color:var(--dim);font-size:10px;font-weight:700;
+ letter-spacing:.12em;text-transform:uppercase}
+.book-head span:nth-child(2),.book-head span:nth-child(3){text-align:right}
+/* #14 hero eyebrow/lede */
+.hero h1{max-width:1100px}
+.hero .lede{max-width:760px}
+@media(max-width:639px){
+ .eyebrow{letter-spacing:.14em}
+ .hero .lede{font-size:15px;line-height:1.65;margin-top:20px}
+}
+/* #15 hero-stats kolom ganjil rata kiri + label sama tinggi */
+.hstat span{display:block;line-height:1.4}
+@media(max-width:899px){
+ .hstat:nth-child(odd){padding-left:0}
+ .hstat span{min-height:2.8em}
+}
+/* #16 daftar market landing: 8 + Show all, tabular, padding 12 */
+.mkt-row{padding:12px 4px}
+.mkt-row .px{font-variant-numeric:tabular-nums;min-width:118px;text-align:right}
+.mkt-row .ch{font-variant-numeric:tabular-nums}
+.mkt-strip:not(.show-all) .mkt-row:nth-child(n+9){display:none}
+.land-showall{width:100%;padding:14px 4px;border-bottom:1px solid var(--line);
+ color:var(--teal);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.land-showall:hover{background:rgba(240,236,227,.025)}
+@media(max-width:639px){
+ .mkt-row{gap:10px}
+ .mkt-row .px{min-width:92px;font-size:14px}
+ .mkt-row .ch{min-width:68px}
+}
+/* #17 token CA muat mobile */
+@media(max-width:639px){
+ .token-ca{padding:14px}
+ .token-ca code{font-size:11.5px;letter-spacing:-.02em;flex:1 1 100%}
+}
+/* #19/#20 markets toolbar + angka kanan + Trade outline gold */
+.search{background:#121211;border:1px solid var(--line);border-radius:4px;
+ padding:0 12px;max-width:640px}
+.search:focus-within{border-color:var(--teal2)}
+.search>span{font-size:16px;color:var(--mut)!important}
+#page-markets th:not(:first-child),#page-markets td:not(:first-child){text-align:right}
+#page-markets td.num{font-variant-numeric:tabular-nums}
+#page-markets .btn.sm.primary{background:transparent;border-color:var(--teal2);color:var(--teal)}
+#page-markets .btn.sm.primary:hover{background:rgba(201,164,92,.12);color:var(--teal)}
+.kpi small{display:block;line-height:1.4;margin-top:4px}
+@media(max-width:639px){
+ .toolbar{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+ .toolbar .search{grid-column:1/-1;min-width:0;max-width:none}
+ .toolbar .btn{padding:9px 4px;font-size:12px;white-space:nowrap}
+ .kpi small{min-height:2.8em}
+}
+/* #21 staking hero lebih kecil + tombol stack full mobile */
+.stake-hero h2{font-size:clamp(34px,6vw,56px)}
+@media(max-width:639px){
+ .stake-hero{padding:32px 0 30px}
+ .stake-actions{flex-direction:column}
+ .stake-actions .btn{width:100%}
+}
+/* #22 profile avatar + tombol grid mobile */
+.pf-head{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.pf-info{flex:1;min-width:220px}
+.pf-actions{display:flex;gap:8px;flex-wrap:wrap}
+.pf-actions .btn:not(.primary){color:var(--tx)}
+@media(max-width:639px){
+ .pf-head{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:start}
+ .pf-head .avatar{width:44px;height:44px}
+ .pf-head .avatar svg{width:22px!important;height:22px!important}
+ .pf-info{min-width:0}
+ .pf-actions{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;width:100%}
+ .pf-actions #setupBtn{grid-column:1/-1}
+ .pf-actions .btn{width:100%}
+}
+/* #23 nomor step/stake-card inline di kiri judul */
+.step{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-content:start}
+.step .n{margin-bottom:0;line-height:1.15}
+.step b{align-self:center}
+.step p{grid-column:2}
+.stake-card{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-content:start}
+.stake-card .n{margin-bottom:0;line-height:1.15}
+.stake-card h3{align-self:center;margin-bottom:0}
+.stake-card p{grid-column:2;margin-top:8px}
+/* #24 docs addr blok + TOC chip row */
+.doc code.addr,.faq code.addr{display:block;background:#121211;padding:8px 10px;
+ border-radius:4px;font-size:12px;margin:6px 0;color:var(--tx)}
+.doc p,.doc li{line-height:1.65}
+.doc h3{scroll-margin-top:46px}
+.doc-toc{position:sticky;top:58px;z-index:30;display:flex;gap:6px;overflow-x:auto;
+ scrollbar-width:none;padding:12px 0 10px;margin-top:8px;background:var(--bg);
+ -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);
+ mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+.doc-toc::-webkit-scrollbar{display:none}
+.doc-toc button{flex:none;border:1px solid var(--line2);border-radius:99px;padding:7px 13px;
+ font-size:12px;font-weight:600;color:var(--mut);white-space:nowrap}
+.doc-toc button:hover{border-color:var(--teal2);color:var(--teal)}
+/* #28 header mobile: wordmark tampil + Connect 38px */
+@media(max-width:639px){
+ .hd{gap:6px}
+ .logo{gap:8px;flex:none}
+ .logo>span:last-child{display:block;font-size:13px;letter-spacing:.3em}
+ .logo small{display:none}
+ .btn-connect,.btn-wallet,.btn-disconnect{height:38px;padding:0 13px;font-size:12.5px;
+  display:inline-flex;align-items:center;max-width:40vw;overflow:hidden;
+  text-overflow:ellipsis}
+ #qLangBtn{height:38px;padding:0 7px!important}
+}
+/* #29 bottom nav label 10 mut + bar gold aktif */
+@media(max-width:1023px){
+ nav.rail button{position:relative;font-size:10px;color:var(--mut)}
+ nav.rail button::before{content:"";position:absolute;top:-6px;left:50%;
+  transform:translateX(-50%);width:22px;height:2px;background:var(--teal);opacity:0}
+ nav.rail button.active::before{opacity:1}
+}
+/* #30 zh hero (i18n menyetel lang="zh-CN") */
+@media(max-width:639px){
+ html[lang^="zh"] .hero h1{font-size:40px;line-height:1.18;letter-spacing:0}
+}
+html[lang^="zh"] h1,html[lang^="zh"] .hero h1,html[lang^="zh"] .stake-hero h2{
+ font-family:Georgia,"Noto Serif SC","Songti SC",serif}
+/* #31 footer disclaimer mut + max-width, grup rapi */
+.footer-links{margin-bottom:14px;display:flex;align-items:center;gap:10px 22px;flex-wrap:wrap}
+.footer-token{margin-bottom:12px}
+.footer-disclaimer{color:var(--mut);max-width:720px;line-height:1.6;font-size:11.5px}
+@media(max-width:639px){.footer-token code{font-size:11.5px}
+ .doc code.addr,.faq code.addr{font-size:10.5px;letter-spacing:-.02em}
+ .pf-actions .btn{font-size:12.5px;padding:9px 8px;white-space:nowrap}}
+/* reduced motion: marquee chips mati, tetap bisa scroll manual */
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .chips{overflow-x:auto}
+ .chips-track{animation:none}
+ .page.active{animation:none}
+}
 </style>
 </head>
 <body>
@@ -639,7 +1033,7 @@ footer{color:var(--dim);font-size:12px;padding:28px 0 12px;border-top:1px solid 
   </div>
  </div>
  <div class="hero-stats">
-  <div class="hstat"><b>15</b><span>Mainnet markets</span></div>
+  <div class="hstat"><b>30</b><span>Mainnet markets</span></div>
   <div class="hstat"><b>10x</b><span>QELIUM max leverage</span></div>
   <div class="hstat"><b>ML-DSA</b><span>Order intent signed in QELIUM</span></div>
   <div class="hstat"><b>SLH-DSA</b><span>Root-key recovery</span></div>
@@ -648,6 +1042,7 @@ footer{color:var(--dim);font-size:12px;padding:28px 0 12px;border-top:1px solid 
   <div class="eyebrow">Markets</div>
   <h2 class="big">Live on X Layer mainnet. <em>Orderly markets, real funds.</em></h2>
   <div class="mkt-strip" id="landMarkets"></div>
+  <button type="button" class="land-showall" id="landShowAll" aria-expanded="false" onclick="var s=document.getElementById('landMarkets');var on=s.classList.toggle('show-all');this.textContent=on?'Show less':'Show all 30';this.setAttribute('aria-expanded',on)">Show all 30</button>
  </div>
  <div class="land-sec">
   <div class="eyebrow">Planned · not live</div>
@@ -672,14 +1067,67 @@ footer{color:var(--dim);font-size:12px;padding:28px 0 12px;border-top:1px solid 
 
 <!-- ============ TRADE ============ -->
 <section class="page" id="page-trade">
- <div class="chips" id="chips" aria-label="Markets ticker"></div>
+ <div class="seg mode-seg"><button class="active" id="tabPerp" aria-pressed="true" onclick="spotMode(false)">Perp</button><button id="tabSpot" aria-pressed="false" onclick="spotMode(true)">Spot</button></div>
+<div class="spot-wrap" id="spotPanel" hidden>
+ <div class="card spot-headbar">
+  <div class="sym spot-sym"><span class="sym-badge" id="spotBadge"><img src="/tokens/OKB.png" alt=""></span>
+  <span class="spot-pairwrap"><button type="button" class="spot-pairbtn" id="spotPairBtn" aria-haspopup="true" aria-expanded="false" onclick="toggleSpotDrop(event)" title="Select spot pair"><span id="spotPairName">OKB / USDT0</span><span class="sym-chev">▾</span></button><select class="spot-pair" id="spotPair" hidden onchange="spotPairChange()" aria-label="Spot pair">
+   <option value="OKB/USDT0">OKB / USDT0</option>
+   <option value="OKB/USDC">OKB / USDC</option>
+   <option value="OKB/USDG">OKB / USDG</option>
+   <option value="量子猫/USDT0">量子猫 / USDT0</option>
+   <option value="量子猫/OKB">量子猫 / OKB</option>
+   <option value="QELIUM/OKB">QELIUM / OKB</option>
+   <option value="LAIKA/wSPCXx">LAIKA / wSPCXx</option>
+  </select>
+  <div class="mkt-drop spot-drop" id="spotDrop" hidden role="dialog" aria-label="Select spot pair">
+   <div class="mkt-search"><input id="spotDropSearch" placeholder="Search" autocomplete="off" oninput="renderSpotDrop()"><span>⌕</span></div>
+   <div class="mkt-table-wrap"><table class="mkt-table">
+    <thead><tr><th>Pair</th><th class="r">Price</th><th class="r hide-xs">Venue</th></tr></thead>
+    <tbody id="spotDropBody"></tbody></table>
+    <div class="mkt-empty" id="spotDropEmpty" hidden>No pairs match.</div>
+   </div>
+  </div>
+  <span class="sym-sub" id="spotSub" style="display:block">Spot · USDT0 · Uniswap V3 · X Layer</span></span></div>
+  <div class="spot-stat spot-price-stat"><label>Price (<span id="spotPriceQuote">USDT0</span>)</label><div class="spot-bigprice num" id="spotPrice">—</div></div>
+  <div class="spot-stat"><label>Pool fee</label><b id="spotFee">—</b></div>
+  <div class="spot-stat"><label>Venue</label><b id="spotVenue">Uniswap V3 · X Layer</b></div>
+ </div>
+ <div class="spot-grid">
+  <div class="card">
+   <div class="spot-chart-head"><h3 id="spotChartTitle">OKB / USDT0</h3><span class="spot-live">LIVE</span>
+    <span class="spot-tfs"><button type="button" data-tf="minute" onclick="spotTf(this)">1m</button><button type="button" data-tf="hour" class="active" onclick="spotTf(this)">1h</button><button type="button" data-tf="day" onclick="spotTf(this)">1d</button></span></div>
+   <canvas id="spotChart" role="img" aria-label="Spot price chart"></canvas>
+   <p class="spot-src" id="spotChartSrc">Candles from the Uniswap pool (GeckoTerminal). Spot only — no leverage, no liquidation.</p>
+  </div>
+  <div class="card spot-bookcard">
+   <div class="spot-tabs"><button type="button" id="spotTabBook" class="active" onclick="spotBookTab(true)">Order book</button><button type="button" id="spotTabTrades" onclick="spotBookTab(false)">Trades</button></div>
+   <div class="spot-book" id="spotBook"><div class="spot-empty">Loading pool depth…</div></div>
+   <div class="spot-book" id="spotTrades" hidden><div class="spot-empty">Loading recent pool trades…</div></div>
+   <p class="spot-src" id="spotBookSrc">AMM depth from the Uniswap pool — indicative levels, not limit orders. Trades are real pool swaps.</p>
+  </div>
+  <div class="card spot-panelcard">
+   <div class="spot-side"><button type="button" class="buy active" id="spotBuyBtn" aria-pressed="true" onclick="spotSideSet(true)">Buy</button><button type="button" class="sell" id="spotSellBtn" aria-pressed="false" onclick="spotSideSet(false)">Sell</button></div>
+   <div class="spot-box"><label id="spotAmtLabel" for="spotAmt">You pay</label><div class="spot-row"><input id="spotAmt" inputmode="decimal" placeholder="0.00" autocomplete="off" oninput="spotQuote()"><span class="spot-unit" id="spotAmtUnit">USDT0</span></div></div>
+   <div class="pcts spot-quick" id="spotQuick" role="group" aria-label="Quick amount"></div>
+   <div class="spot-meta spot-bal"><span>Balance</span><b class="num" id="spotBalVal">—</b></div>
+   <div class="spot-recv"><span>You receive (est.)</span><b id="spotOut">—</b></div>
+   <div class="spot-impact num" id="spotImpact"></div>
+   <div class="spot-meta"><span>Slippage</span><span class="spot-slips"><button type="button" onclick="spotSlipSet(this,0.1)">0.1%</button><button type="button" class="active" onclick="spotSlipSet(this,0.5)">0.5%</button><button type="button" onclick="spotSlipSet(this,1)">1%</button><span class="slip-in"><input id="spotSlip" value="0.5" inputmode="decimal" aria-label="Slippage percent" oninput="spotRenderQuote()"><span aria-hidden="true">%</span></span></span></div>
+   <p class="spot-info" id="spotInfo">Enter amount for a live Uniswap quote.</p>
+   <button class="spot-btn" id="spotBtn" onclick="spotSwap()">Buy OKB</button>
+   <p class="spot-note"><b>Quantum approval first.</b> Then your wallet signs the swap. Tokens land in your wallet.</p>
+  </div>
+ </div>
+</div>
+<div class="chips" id="chips" aria-label="Markets ticker"></div>
  <div class="mkt-wrap">
  <div class="card marketbar">
   <button class="sym sym-btn" id="symBtn" aria-haspopup="true" aria-expanded="false" onclick="toggleMktDrop(event)" title="Select market">
    <span class="sym-badge" id="symBadge">OKB</span>
    <span><span class="sym-name" id="symName">OKB-PERP</span><span class="sym-chev">▾</span>
    <span class="sym-sub" style="display:block">Perp · USDC · Orderly mainnet</span></span></button>
-  <div class="big-price num" id="bigPrice">—</div>
+  <div class="stat price-stat"><label>Mark (USDC)</label><div class="big-price num" id="bigPrice">—</div></div>
   <div class="stat"><label>24h change</label><b class="num" id="stChange">—</b></div>
   <div class="stat hide-m"><label>Mark / Index</label><b class="num" id="stMark">—</b></div>
   <div class="stat hide-m"><label>24h volume</label><b class="num" id="stVol">—</b></div>
@@ -716,7 +1164,7 @@ footer{color:var(--dim);font-size:12px;padding:28px 0 12px;border-top:1px solid 
       <button data-tf="5">5m</button><button data-tf="15" class="active">15m</button>
       <button data-tf="60">1h</button><button data-tf="240">4h</button><button data-tf="1D">1D</button>
      </div></div>
-    <canvas id="chart"></canvas>
+    <canvas id="chart" role="img" aria-label="Perpetual price chart"></canvas>
     <div class="legend num" id="legend"></div>
    </div>
    <div class="card">
@@ -732,7 +1180,7 @@ footer{color:var(--dim);font-size:12px;padding:28px 0 12px;border-top:1px solid 
     <h2>How QELIUM Perp works</h2>
     <div class="steps">
      <div class="step"><div class="n">1</div><b>Quantum identity</b><p>Your Quantum Account contract owns the Orderly account. An ML-DSA-65 device key signs in QELIUM; the SLH-DSA root can rotate device and delegate if it remains safe.</p></div>
-     <div class="step"><div class="n">2</div><b>Sign the intent</b><p>In QELIUM, long, short, limit, close and cancel each need quantum-password ML-DSA authorization before release. Orderly does not verify that ML-DSA intent; it accepts the trade-only key directly.</p></div>
+     <div class="step"><div class="n">2</div><b>Sign the intent</b><p>In QELIUM, long, short, limit, TP/SL, close and cancel each need quantum-password ML-DSA authorization before release. Orderly does not verify that ML-DSA intent; it accepts the trade-only key directly.</p></div>
      <div class="step"><div class="n">3</div><b>Orderly executes</b><p>Matching, margin, liquidation and PnL settlement run inside Orderly. USDC deposits and withdrawals use X Layer and Orderly's vault.</p></div>
     </div>
    </div>
@@ -741,27 +1189,41 @@ footer{color:var(--dim);font-size:12px;padding:28px 0 12px;border-top:1px solid 
    <section class="card panel" id="orderPanel">
     <h3><span id="panelLogo"></span>Trade <span id="panelSym" style="color:var(--teal)">OKB-PERP</span></h3>
     <div class="seg">
-     <button class="long active" id="btnLong" onclick="setSide('long')">Long</button>
-     <button class="short" id="btnShort" onclick="setSide('short')">Short</button>
+     <button class="long active" id="btnLong" aria-pressed="true" onclick="setSide('long')">Long</button>
+     <button class="short" id="btnShort" aria-pressed="false" onclick="setSide('short')">Short</button>
     </div>
     <div class="seg type">
-     <button class="active" id="typeMarket" onclick="setType('market')">Market</button>
-     <button id="typeLimit" onclick="setType('limit')">Limit</button>
+     <button class="active" id="typeMarket" aria-pressed="true" onclick="setType('market')">Market</button>
+     <button id="typeLimit" aria-pressed="false" onclick="setType('limit')">Limit</button>
     </div>
     <div class="field" id="limitField" style="display:none">
-     <label>Limit price <span class="num" id="limitHint"></span></label>
+     <label for="limitPrice">Limit price <span class="num" id="limitHint"></span></label>
      <div class="input-row"><input id="limitPrice" inputmode="decimal" placeholder="0.00"><span>USDC</span></div>
     </div>
     <div class="field">
-     <label>Margin <span>Available <span class="num" id="avail">—</span> USDC</span></label>
+     <label for="margin">Margin <span>Available <span class="num" id="avail">—</span> USDC</span></label>
      <div class="input-row"><input id="margin" inputmode="decimal" value="100"><span>USDC</span></div>
      <div class="pcts"><button onclick="setPct(25)">25%</button><button onclick="setPct(50)">50%</button>
       <button onclick="setPct(75)">75%</button><button onclick="setPct(100)">Max</button></div>
     </div>
     <div class="field">
-     <label>Leverage <span class="num" id="levLabel">3x</span></label>
+     <label for="lev">Leverage <span class="num" id="levLabel">3x</span></label>
      <input type="range" id="lev" min="1" max="10" step="1" value="3">
      <div class="lev-marks"><span>1x</span><span id="levMax">10x</span></div>
+    </div>
+    <div class="tpsl-box">
+     <label class="tpsl-head"><input type="checkbox" id="tpslOn" onchange="toggleTpSl()"> TP/SL <span style="color:var(--dim);font-weight:500">optional · mark-price trigger · full position</span></label>
+     <div class="tpsl-grid" id="tpslFields" style="display:none">
+      <div class="field">
+       <label for="tpPrice">Take profit <span class="num" id="tpHint"></span></label>
+       <div class="input-row"><input id="tpPrice" inputmode="decimal" placeholder="Optional"><span>USDC</span></div>
+      </div>
+      <div class="field">
+       <label for="slPrice">Stop loss <span class="num" id="slHint"></span></label>
+       <div class="input-row"><input id="slPrice" inputmode="decimal" placeholder="Optional"><span>USDC</span></div>
+      </div>
+     </div>
+     <p class="note" id="tpslNote" style="display:none">Orderly algo order: when mark price reaches TP or SL, the full position closes at market. Fill price can differ (slippage/gap); TP/SL does not guarantee the trigger price.</p>
     </div>
     <div class="summary">
      <div><span>Position size</span><b class="num" id="sumSize">—</b></div>
@@ -780,7 +1242,9 @@ footer{color:var(--dim);font-size:12px;padding:28px 0 12px;border-top:1px solid 
     <p class="note">MAINNET — X Layer (196) · Orderly mainnet. Real funds; perpetuals can lose your full margin. Isolated margin is requested from Orderly; real liquidation separation is still being verified. Market-order entry, liquidation and fee figures are estimates; actual maker/taker fees, funding and slippage may differ.</p>
    </section>
    <section class="card book-card">
-    <h3 style="font-size:15px;margin-bottom:10px">Order book <span style="color:var(--dim);font-weight:500;font-size:12px">illustrative levels generated around mark — not Orderly order-book depth</span></h3>
+    <h3 class="book-title">Order book</h3>
+    <p class="book-sub">Illustrative levels generated around mark — not Orderly order-book depth.</p>
+    <div class="book-head" aria-hidden="true"><span>Price</span><span>Size</span><span>Total</span></div>
     <div class="book" id="book"></div>
    </section>
   </div>
@@ -790,7 +1254,7 @@ footer{color:var(--dim);font-size:12px;padding:28px 0 12px;border-top:1px solid 
 <!-- ============ MARKETS ============ -->
 <section class="page" id="page-markets">
  <h1>Markets</h1>
- <p class="sub">Fifteen existing Orderly mainnet markets under broker qelium. QELIUM does not list new markets or operate the orderbook or vault; margin sits in Orderly custody. Deposits settle on X Layer mainnet (196).</p>
+ <p class="sub">Thirty existing Orderly mainnet markets under broker qelium. QELIUM does not list new markets or operate the orderbook or vault; margin sits in Orderly custody. Deposits settle on X Layer mainnet (196).</p>
  <div class="kpis" id="mktKpis"></div>
  <div class="toolbar">
   <div class="search"><span style="color:var(--dim)">⌕</span><input id="mktSearch" placeholder="Search market…"></div>
@@ -799,7 +1263,7 @@ footer{color:var(--dim);font-size:12px;padding:28px 0 12px;border-top:1px solid 
   <button class="btn" onclick="sortMarkets('fund')">Sort: Funding</button>
  </div>
  <div class="card scrollx" style="padding:6px 12px"><table>
-  <thead><tr><th>Market</th><th>Price</th><th>24h %</th><th>24h volume</th><th>Funding / 8h</th><th>Open interest</th><th>QELIUM max lev</th><th></th></tr></thead>
+  <thead><tr><th>Market</th><th>Price</th><th class="hide-xxs">24h %</th><th class="hide-xs">24h volume</th><th class="hide-xs">Funding / 8h</th><th class="hide-xs">Open interest</th><th class="hide-xs">QELIUM max lev</th><th></th></tr></thead>
   <tbody id="mktBody"></tbody></table></div>
 </section>
 
@@ -843,15 +1307,15 @@ footer{color:var(--dim);font-size:12px;padding:28px 0 12px;border-top:1px solid 
 <section class="page" id="page-profile">
  <h1>Profile</h1>
  <p class="sub">Your mainnet Quantum Account, margin balance, positions and session activity.</p>
- <div class="card" style="margin-top:16px"><div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+ <div class="card pf-card" style="margin-top:16px"><div class="pf-head">
   <div class="avatar" id="pfAvatar" role="img" aria-label="OKX"><svg viewBox="0 0 48 48" aria-hidden="true" style="width:28px;height:28px;display:block"><g fill="currentColor"><rect x="6" y="6" width="10" height="10"/><rect x="32" y="6" width="10" height="10"/><rect x="6" y="32" width="10" height="10"/><rect x="32" y="32" width="10" height="10"/><rect x="19" y="19" width="10" height="10"/></g></svg></div>
-  <div style="flex:1;min-width:220px">
+  <div class="pf-info">
    <h2 id="pfName">Not connected</h2>
    <div class="mono" id="pfId" style="color:var(--mut)">Connect and unlock a quantum identity to view or manage this mainnet account.</div>
    <div style="margin-top:6px"><span class="pill" id="pfTier">Mainnet account</span> <span class="pill">X Layer · 196 · MAINNET</span></div>
    <div class="mono" id="pfWallet" style="color:var(--mut);margin-top:8px;font-size:12.5px">Wallet not connected</div>
   </div>
-  <div style="display:flex;gap:8px;flex-wrap:wrap">
+  <div class="pf-actions">
    <button class="btn primary" id="setupBtn" onclick="setupAccount()">Set up mainnet account</button>
    <button class="btn" id="depositBtn" data-setup-gated onclick="fundAction('deposit')">Deposit</button>
    <button class="btn" id="withdrawBtn" data-setup-gated onclick="fundAction('withdraw')">Withdraw to wallet</button>
@@ -886,7 +1350,7 @@ footer{color:var(--dim);font-size:12px;padding:28px 0 12px;border-top:1px solid 
    <h2>Your identity</h2>
    <div id="qgIdentity" style="margin-top:12px"></div>
    <div class="steps" style="grid-template-columns:1fr">
-    <div class="step"><div class="n">1</div><b>ML-DSA-65 device key</b><p>In QELIUM it signs long, short, limit, close and cancel intents after password re-entry; QELIUM verifies that intent locally before using the trade-only key. Orderly does not verify ML-DSA for orders. For contract deposit, delegate changes and exit, the Quantum Account calls X Layer’s ML-DSA-65 precompile (0x786c617965720000000000000000000000000100) in the same transaction; root recovery uses the SLH-DSA precompile (0x786c617965720000000000000000000000000101). No QELIUM relayer registers or can forge an authorization.</p></div>
+    <div class="step"><div class="n">1</div><b>ML-DSA-65 device key</b><p>In QELIUM it signs long, short, limit, close and cancel intents after password re-entry; QELIUM verifies that intent locally before using the trade-only key. Orderly does not verify ML-DSA for orders. For contract deposit, delegate changes and exit, the Quantum Account calls X Layer’s ML-DSA-65 precompile (<code class="addr">0x786c617965720000000000000000000000000100</code>) in the same transaction; root recovery uses the SLH-DSA precompile (<code class="addr">0x786c617965720000000000000000000000000101</code>). No QELIUM relayer registers or can forge an authorization.</p></div>
     <div class="step"><div class="n">2</div><b>SLH-DSA root key</b><p>Recovery and device/delegate rotation. If the root secret remains safe, it can rotate in a new device key and delegate. In the current backup format, root, device, delegate and trading secrets are encrypted together under one password; there is no separate root backup, so backup plus password compromise exposes all of them. QELIUM has no admin password reset.</p></div>
     <div class="step"><div class="n">3</div><b>Delegate &amp; trading key</b><p>Setup registers a delegate and a trade-only Orderly key (read + trading, no asset scope). A leaked trading key can place and close orders until expiry or revocation, but cannot withdraw. The delegate is more powerful: it can add trading keys, settle, and request Orderly withdrawals only into the Quantum Account, so protect the delegate secret too. New QELIUM trading keys last 24 hours and can be renewed or revoked in Profile; revocation of an old key is confirmed only when Orderly accepts it.</p></div>
    </div>
@@ -908,15 +1372,16 @@ footer{color:var(--dim);font-size:12px;padding:28px 0 12px;border-top:1px solid 
 <section class="page" id="page-docs">
  <h1>Docs</h1>
  <p class="sub">How QELIUM Perp works, what it costs, and what can still go wrong.</p>
+ <nav class="doc-toc" aria-label="Docs sections"><button type="button" onclick="document.getElementById('doc-what').scrollIntoView({behavior:'smooth'})">Overview</button><button type="button" onclick="document.getElementById('doc-quantum').scrollIntoView({behavior:'smooth'})">Quantum gate</button><button type="button" onclick="document.getElementById('doc-keys').scrollIntoView({behavior:'smooth'})">Keys & backup</button><button type="button" onclick="document.getElementById('doc-fees').scrollIntoView({behavior:'smooth'})">Fees</button><button type="button" onclick="document.getElementById('doc-leverage').scrollIntoView({behavior:'smooth'})">Leverage</button><button type="button" onclick="document.getElementById('doc-deposits').scrollIntoView({behavior:'smooth'})">Deposits</button><button type="button" onclick="document.getElementById('doc-verify').scrollIntoView({behavior:'smooth'})">Verify</button><button type="button" onclick="document.getElementById('doc-spot').scrollIntoView({behavior:'smooth'})">Spot</button><button type="button" onclick="document.getElementById('doc-tpsl').scrollIntoView({behavior:'smooth'})">TP/SL</button><button type="button" onclick="document.getElementById('doc-token').scrollIntoView({behavior:'smooth'})">Token</button><button type="button" onclick="document.getElementById('doc-risks').scrollIntoView({behavior:'smooth'})">Risks</button></nav>
  <div class="cols wide" style="align-items:start">
   <div class="card doc">
-   <h3>What is QELIUM Perp?</h3>
-   <p>A perpetuals front end live on X Layer mainnet (chain 196) with Orderly mainnet under broker qelium. Real funds are at risk. QELIUM uses existing Orderly markets and does not list new markets or operate the orderbook or vault. Your per-user Quantum Account contract owns the Orderly account, while margin and PnL sit inside Orderly custody. Verify the contracts before depositing: Quantum Account factory <code style="word-break:break-all">0x30d508fB4432E445cd5459e102a8A1e412059812</code>, Orderly vault <code style="word-break:break-all">0x816f722424B49Cf1275cc86DA9840Fbd5a6167e9</code>, USDC (6 decimals) <code style="word-break:break-all">0xB6CEceAB302E2E4948951eE7843FC24E92933061</code>.</p>
-   <h3>Quantum authorization — and its limits</h3>
-   <p>Before QELIUM releases a long, short, limit, close or cancel, you re-enter your quantum password and QELIUM ML-DSA-signs an intent describing the displayed order terms, then verifies it locally before submitting with the trade-only key. A market-order entry price is an estimate, not an enforceable price bound. Deposit, withdraw, backup save, trading-key renew/revoke and root recovery also re-ask for the quantum password; not every password-gated action is ML-DSA-signed.</p>
+   <h3 id="doc-what">What is QELIUM Perp?</h3>
+   <p>A perpetuals front end live on X Layer mainnet (chain 196) with Orderly mainnet under broker qelium. Real funds are at risk. QELIUM uses existing Orderly markets and does not list new markets or operate the orderbook or vault. Your per-user Quantum Account contract owns the Orderly account, while margin and PnL sit inside Orderly custody. Verify the contracts before depositing: Quantum Account factory <code class="addr">0x30d508fB4432E445cd5459e102a8A1e412059812</code>, Orderly vault <code class="addr">0x816f722424B49Cf1275cc86DA9840Fbd5a6167e9</code>, USDC (6 decimals) <code class="addr">0xB6CEceAB302E2E4948951eE7843FC24E92933061</code>.</p>
+   <h3 id="doc-quantum">Quantum authorization — and its limits</h3>
+   <p>Before QELIUM releases a long, short, limit, TP/SL, close or cancel — or asks your wallet to sign a spot swap — you re-enter your quantum password and QELIUM ML-DSA-signs an intent describing the displayed terms, then verifies it locally before submitting with the trade-only key or handing the swap to your wallet. A market-order entry price is an estimate, not an enforceable price bound. Deposit, withdraw, backup save, trading-key renew/revoke and root recovery also re-ask for the quantum password; not every password-gated action is ML-DSA-signed.</p>
    <p>Orderly does not verify ML-DSA for orders. It accepts the trade-only key directly, so a leaked trading key can trade outside this website until expiry or confirmed revocation, although it cannot withdraw. The delegate secret is more powerful: it can add trading keys, settle PnL, and request Orderly withdrawals only into the Quantum Account.</p>
-   <p>For contract deposit, delegate changes and exit, the Quantum Account contract calls X Layer’s PQ precompiles in the same transaction: ML-DSA-65 at <code style="word-break:break-all">0x786c617965720000000000000000000000000100</code> and SLH-DSA at <code style="word-break:break-all">0x786c617965720000000000000000000000000101</code>. The signature is verified on-chain; there is no QELIUM relayer, and QELIUM’s server cannot authorize an exit. There has been no independent third-party audit, so start with a small amount.</p>
-   <h3>Keys and backup</h3>
+   <p>For contract deposit, delegate changes and exit, the Quantum Account contract calls X Layer’s PQ precompiles in the same transaction: ML-DSA-65 at <code class="addr">0x786c617965720000000000000000000000000100</code> and SLH-DSA at <code class="addr">0x786c617965720000000000000000000000000101</code>. The signature is verified on-chain; there is no QELIUM relayer, and QELIUM’s server cannot authorize an exit. There has been no independent third-party audit, so start with a small amount.</p>
+   <h3 id="doc-keys">Keys and backup</h3>
    <ul>
     <li><b>Device key (ML-DSA-65)</b> — signs order intents in QELIUM and contract intents verified by the X Layer ML-DSA precompile.</li>
     <li><b>Root key (SLH-DSA)</b> — can rotate device key and delegate if the root secret remains safe.</li>
@@ -925,27 +1390,31 @@ footer{color:var(--dim);font-size:12px;padding:28px 0 12px;border-top:1px solid 
    </ul>
    <p>Keys are generated in your browser. The encrypted identity record is stored in this browser's localStorage, and you should also save the encrypted backup JSON offline. The backup JSON, password and secrets are not uploaded to QELIUM's server. QELIUM's worker only proxies RPC and Orderly requests, so it can see account addresses, account IDs and request metadata. It never receives your password or secrets, and it cannot authorize a contract exit.</p>
    <p>In the current format, root, device, delegate and trading secrets are encrypted together in one backup blob under one password; there is no separate root backup. Anyone with the backup still needs the password, but a weak password can be guessed offline. If you forget the password, QELIUM cannot reset it or decrypt the backup. If you lose both the backup and this browser's identity record, the password alone cannot recreate the keys. Never send the backup to anyone, and beware malware or fake QELIUM sites: an unlocked session or compromised browser can authorize actions.</p>
-   <h3>Fees and costs</h3>
+   <h3 id="doc-fees">Fees and costs</h3>
    <p>The order panel fee estimate uses a 0.03% taker rate for both market and limit orders. Actual maker/taker fees may differ, and funding, slippage, gas and deposit/withdraw costs are not included in that estimate. Funding is shown per 8 hours and is exchanged between longs and shorts at the market funding rate; check Orderly's current market data before trading.</p>
    <p>Setup, deposit, withdraw and exit require OKB gas on X Layer from your wallet. A deposit also requires Orderly's vault deposit fee in OKB: QELIUM reads the fee, shows it before you authorize, signs a maximum fee 20% above it, and the contract refunds any excess OKB sent. Withdrawals currently show an observed 1 USDC Orderly fee hardcoded in this interface; that fee belongs to Orderly, not QELIUM, and may change. Any QELIUM front-end margin above Orderly's base fee must be shown before you authorize.</p>
-   <h3>Leverage & liquidation</h3>
-   <p>QELIUM caps leverage at 10x on the fifteen listed mainnet markets, but Orderly may still reject a leverage or order. Before release, QELIUM sets the chosen leverage with an isolated-margin flag and sends the order as isolated-margin. Real isolated-margin liquidation separation is still being verified, so do not rely on complete separation between positions yet. The liquidation price in the panel is a simplified estimate; Orderly margin rules, mark price, funding, fees and fills control the real outcome.</p>
-   <h3>Deposits & withdrawals</h3>
+   <h3 id="doc-leverage">Leverage & liquidation</h3>
+   <p>QELIUM caps leverage at 10x on the thirty listed mainnet markets, but Orderly may still reject a leverage or order. Before release, QELIUM sets the chosen leverage with an isolated-margin flag and sends the order as isolated-margin. Real isolated-margin liquidation separation is still being verified, so do not rely on complete separation between positions yet. The liquidation price in the panel is a simplified estimate; Orderly margin rules, mark price, funding, fees and fills control the real outcome.</p>
+   <h3 id="doc-deposits">Deposits & withdrawals</h3>
    <p>Setup order is: deploy Quantum Account → register/link delegate → add trading key. There is no faucet on mainnet: you need OKB in your wallet for X Layer gas and USDC on X Layer to deposit. An earlier identity or backup keeps the same quantum keys; on unlock it is migrated to a new mainnet Quantum Account with a fresh delegate and trading key, and old balances do not carry over.</p>
    <p>For a deposit, you choose the amount first, then re-enter the quantum password. USDC already in the Quantum Account contract is used first; any remainder is transferred from your connected wallet, which also pays gas and any deposit fee. The deposit then enters Orderly's mainnet vault and margin system.</p>
    <p>For a withdrawal, you choose the amount and destination wallet first, then re-enter the quantum password. QELIUM attempts PnL settlement, requests withdrawal from Orderly only to your Quantum Account contract, waits for arrival minus the observed 1 USDC Orderly fee, then ML-DSA-signs the contract exit to the authorized connected wallet. Timing varies and can exceed about a minute. If USDC is already in the contract, the contract-only path avoids another Orderly fee. Check Orderly, contract and wallet balances before retrying any pending step.</p>
-   <h3>Verify it yourself — no trust required</h3>
+   <h3 id="doc-verify">Verify it yourself — no trust required</h3>
    <p>Your backup JSON is created and encrypted in your browser (PBKDF2 + AES-GCM) and is <b>never uploaded to QELIUM</b>. The password and secrets never leave your device; QELIUM's worker only proxies RPC and Orderly requests and cannot authorize a contract exit. You do not have to take our word for it:</p>
    <ul>
     <li><b>Open source:</b> <a href="https://github.com/QeliumXYZ/qelium-perp" target="_blank" rel="noopener noreferrer">github.com/QeliumXYZ/qelium-perp</a> — contracts, website and worker source.</li>
-    <li><b>Verified contracts:</b> factory <code style="word-break:break-all">0x30d508fB4432E445cd5459e102a8A1e412059812</code> and Quantum Account bytecode are verified on Sourcify with an <b>exact match</b> (chain 196): <a href="https://repo.sourcify.dev/196/0x30d508fB4432E445cd5459e102a8A1e412059812" target="_blank" rel="noopener noreferrer">factory source</a>. No admin, no upgrade, no arbitrary call, no rescue function.</li>
-    <li><b>Offline recovery:</b> download <a href="/recovery.html" download="recovery.html">recovery.html</a> (single file, SHA-256 <code style="word-break:break-all">4dbb33a29c7a3ee6b74e6eb3526828033ccbfff02a18a9a046397d6d2a49d63a</code>), disconnect, and open it locally. With your backup JSON and password it decrypts and ML-DSA-signs a contract exit on your device — even if qelium.xyz is down. It exits USDC already in your Quantum Account; margin inside Orderly must first be withdrawn to the contract.</li>
+    <li><b>Verified contracts:</b> factory <code class="addr">0x30d508fB4432E445cd5459e102a8A1e412059812</code> and Quantum Account bytecode are verified on Sourcify with an <b>exact match</b> (chain 196): <a href="https://repo.sourcify.dev/196/0x30d508fB4432E445cd5459e102a8A1e412059812" target="_blank" rel="noopener noreferrer">factory source</a>. No admin, no upgrade, no arbitrary call, no rescue function.</li>
+    <li><b>Offline recovery:</b> download <a href="/recovery.html" download="recovery.html">recovery.html</a> (single file, SHA-256 <code class="addr">4dbb33a29c7a3ee6b74e6eb3526828033ccbfff02a18a9a046397d6d2a49d63a</code>), disconnect, and open it locally. With your backup JSON and password it decrypts and ML-DSA-signs a contract exit on your device — even if qelium.xyz is down. It exits USDC already in your Quantum Account; margin inside Orderly must first be withdrawn to the contract.</li>
     <li><b>Build hashes:</b> SHA-256 of the deployed site files are published in <a href="/build-hashes.json" target="_blank" rel="noopener noreferrer">build-hashes.json</a> and in the GitHub repo (TRUST.md), so the served build can be checked against the source.</li>
    </ul>
    <p>Honest limits remain: a compromised browser or fake site can abuse an unlocked session, backup plus password compromise exposes all secrets, margin sits in Orderly custody, and there is no independent third-party audit yet.</p>
-   <h3>Token and staking</h3>
-   <p>The separate QELIUM token was launched on Xeno at contract 0x5a7a538377c4293919d3a5b17acb427c43d91a63. Xeno says you cannot buy or sell on Xeno itself; trading happens on external venues, so verify the contract address before using any venue. Token trading fees and future protocol revenue are planned to fund staking rewards. Staking is not live, no staking contracts are deployed, the stake asset and terms are not published, and rewards are not accruing or being distributed through staking yet. No yield or APR is promised.</p>
-   <h3>Risks, honestly</h3>
+      <h3 id="doc-spot">Spot swaps</h3>
+   <p>Spot is a plain token swap in your own wallet on X Layer — no leverage, no liquidation, and tokens land in your wallet, not in Orderly margin. Most pairs route through Uniswap V3 pools; LAIKA/wSPCXx routes through its Uniswap V2 pool (0.3% fee), and QELIUM/OKB routes through a Uniswap v4 pool launched on Xeno whose hook takes a tax on swaps, and that hook tax is already included in the quote you see. Thin pools move a lot: QELIUM shows the price impact versus the reference price and the minimum you would receive after your slippage setting before you authorize, warns above 5% impact, and blocks swaps above 25% impact. The minimum-received amount is enforced by the router, but the final fill can still differ from the estimate if the pool price moves before your transaction lands. A token approval (and for v4, a Permit2 approval) may be needed first; approvals are separate wallet transactions and do not swap anything. Spot still requires quantum-password authorization and an ML-DSA-signed intent in QELIUM before your wallet is asked to sign, but the swap itself is executed by Uniswap contracts, not verified by them — check the pair, amount, impact and recipient in your wallet before confirming.</p>
+   <h3 id="doc-tpsl">TP/SL (take profit / stop loss)</h3>
+   <p>TP/SL uses Orderly algo orders. When the mark price reaches your take-profit or stop-loss trigger, Orderly closes the full position at market — the fill price can differ from the trigger because of slippage or a price gap, so TP/SL does not guarantee the trigger price or a maximum loss. Triggers are validated against entry and the current mark so a TP/SL that would fire immediately is rejected. Saving a new TP/SL for a position cancels the existing TP/SL first, then places the new one; if placement fails after cancellation, QELIUM warns you that the position has no TP/SL protection — retry immediately. Cancelling TP/SL removes the algo order only; it does not close the position. TP/SL set at order entry (including limit orders) is attached as a bracket and only becomes active for the position that actually fills.</p>
+   <h3 id="doc-token">Token and staking</h3>
+   <p>The separate QELIUM token was launched on Xeno at contract <code class="addr">0x5a7a538377c4293919d3a5b17acb427c43d91a63</code>. Xeno says you cannot buy or sell on Xeno itself; trading happens on external venues, so verify the contract address before using any venue. Token trading fees and future protocol revenue are planned to fund staking rewards. Staking is not live, no staking contracts are deployed, the stake asset and terms are not published, and rewards are not accruing or being distributed through staking yet. No yield or APR is promised.</p>
+   <h3 id="doc-risks">Risks, honestly</h3>
    <ul>
     <li>Leverage can liquidate margin quickly, especially on volatile markets.</li>
     <li>Margin sits in Orderly custody. QELIUM's gate does not protect against Orderly hack, freeze, settlement bugs, vault/operator changes, insolvency, or USDC pause/blacklist.</li>
@@ -963,15 +1432,15 @@ footer{color:var(--dim);font-size:12px;padding:28px 0 12px;border-top:1px solid 
    <div class="faq"><b>What if I lose my device key?</b><p>If the SLH-DSA root secret remains safe, root recovery rotates in a new device key and delegate, then setup must be resumed to link the delegate and add a trading key. Old trading-key revocation is best-effort and may remain unconfirmed until expiry. Keep the single encrypted backup offline; it contains root, device, delegate and trading secrets together.</p></div>
    <div class="faq"><b>What if qelium.xyz goes down?</b><p>Your funds do not sit on QELIUM's server. Margin is in Orderly under your Quantum Account contract, and contract USDC can only leave with your ML-DSA signature. Download the offline <a href="/recovery.html" download="recovery.html">recovery.html</a> now and keep it with your backup: with backup plus password it signs a contract exit locally, with no QELIUM server involved.</p></div>
    <div class="faq"><b>Can a bot trade for me?</b><p>A bot with the trading key can trade directly through Orderly without QELIUM's password gate. The key is read + trading only and new QELIUM keys expire in 24 hours; if leaked it can trade until expiry or confirmed revocation, but cannot withdraw. Contract exit in QELIUM requires quantum-password ML-DSA authorization verified on-chain by the X Layer precompile.</p></div>
-   <div class="faq"><b>Which markets?</b><p>Fifteen existing Orderly mainnet markets: OKB, ETH, BTC, SOL, ZEC, HYPE, DOGE, XRP, BNB, LINK, AVAX, NEAR, AAVE, TAO and INJ perpetuals. Stocks and TradFi tabs are empty states, not live markets.</p></div>
-   <div class="faq"><b>Where is the QELIUM token?</b><p>The QELIUM token was launched on <a href="https://xeno.cash/token/0x5a7a538377c4293919d3a5b17acb427c43d91a63" target="_blank" rel="noopener noreferrer">Xeno</a>. Contract: <code style="word-break:break-all">0x5a7a538377c4293919d3a5b17acb427c43d91a63</code>. Xeno says you cannot buy or sell on Xeno itself; trading happens on external venues. Always verify this address before trading — similar names and tickers exist.</p></div>
+   <div class="faq"><b>Which markets?</b><p>Thirty existing Orderly mainnet markets: OKB, ETH, BTC, SOL, DOGE, XRP, BNB, LINK, AVAX, ZEC, HYPE, NEAR, AAVE, TAO, INJ, SUI, TRX, ARB, POL, MNT, MON, XPL, FET, ONDO, JUP, CAKE, XMR, XAU (gold), TSLA and NVDA perpetuals.</p></div>
+   <div class="faq"><b>Where is the QELIUM token?</b><p>The QELIUM token was launched on <a href="https://xeno.cash/token/0x5a7a538377c4293919d3a5b17acb427c43d91a63" target="_blank" rel="noopener noreferrer">Xeno</a>. Contract: <code class="addr">0x5a7a538377c4293919d3a5b17acb427c43d91a63</code>. Xeno says you cannot buy or sell on Xeno itself; trading happens on external venues. Always verify this address before trading — similar names and tickers exist.</p></div>
    <div class="faq"><b>Is staking live?</b><p>No. No staking contracts are deployed, deposits are closed, and the stake asset, lock terms, reward rate and distribution schedule are not published. Token trading fees and future protocol revenue are planned to fund rewards; nothing is accruing or being distributed through staking yet, and no yield is promised.</p></div>
    <div class="faq"><b>Is this live trading?</b><p>Yes. QELIUM perpetuals are live on X Layer mainnet (196) with Orderly mainnet market data and real funds. Staking is still not live. Start with a small amount you can afford to lose.</p></div>
   </div>
  </div>
 </section>
 
-<footer><div style="margin-bottom:10px"><a href="https://x.com/qeliumts" target="_blank" rel="noopener noreferrer" aria-label="QELIUM on X" style="display:inline-flex;align-items:center;gap:8px;color:var(--tx);font-weight:700"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.2l7.3-8.3L1 2h6.5l4.4 5.9L18.9 2zm-1.1 18h1.7L7.6 3.9H5.7L17.8 20z"/></svg>Follow on X · @qeliumts</a></div><div class="footer-token"><span>QELIUM token on Xeno</span><code>0x5a7a538377c4293919d3a5b17acb427c43d91a63</code><button type="button" onclick="copyTokenCA()">Copy CA</button><a href="https://xeno.cash/token/0x5a7a538377c4293919d3a5b17acb427c43d91a63" target="_blank" rel="noopener noreferrer">View on Xeno (view only — trade externally)</a></div>QELIUM Perp. Market data: Orderly mainnet API via QELIUM proxy; values may be stale or unavailable. Perpetuals are live on X Layer mainnet (196) with real funds; staking is not live. Nothing here is financial advice. Perpetuals are leveraged and can lose your full margin.</footer>
+<footer><div class="footer-links"><a href="https://x.com/qeliumts" target="_blank" rel="noopener noreferrer" aria-label="QELIUM on X" style="display:inline-flex;align-items:center;gap:8px;color:var(--tx);font-weight:700"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.2l7.3-8.3L1 2h6.5l4.4 5.9L18.9 2zm-1.1 18h1.7L7.6 3.9H5.7L17.8 20z"/></svg>Follow on X · @qeliumts</a><a href="https://github.com/QeliumXYZ/qelium-perp" target="_blank" rel="noopener noreferrer" aria-label="QELIUM on GitHub" style="display:inline-flex;align-items:center;gap:8px;color:var(--tx);font-weight:700"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub · QeliumXYZ/qelium-perp</a></div><div class="footer-token"><span>QELIUM token on Xeno</span><code>0x5a7a538377c4293919d3a5b17acb427c43d91a63</code><button type="button" onclick="copyTokenCA()">Copy CA</button><a href="https://xeno.cash/token/0x5a7a538377c4293919d3a5b17acb427c43d91a63" target="_blank" rel="noopener noreferrer">View on Xeno (view only — trade externally)</a></div><p class="footer-disclaimer">QELIUM Perp. Market data: Orderly mainnet API via QELIUM proxy; values may be stale or unavailable. Perpetuals are live on X Layer mainnet (196) with real funds; staking is not live. Nothing here is financial advice. Perpetuals are leveraged and can lose your full margin.</p></footer>
 </main>
 
 <div class="overlay" id="overlay" onclick="if(event.target===this)closeConnect()">
@@ -1087,6 +1556,33 @@ footer{color:var(--dim);font-size:12px;padding:28px 0 12px;border-top:1px solid 
  <div class="wp-detail" id="wpDetail"></div>
  <button class="btn wp-close" onclick="hideWithdrawProgress()">Close</button>
 </div>
+<div class="overlay" id="tpslOverlay" onclick="if(event.target===this)closeTpSl()">
+ <div class="modal amount-modal" role="dialog" aria-modal="true" aria-labelledby="tpslTitle">
+  <div class="eyebrow">TAKE PROFIT / STOP LOSS · ORDERLY ALGO</div>
+  <h2 id="tpslTitle">Set TP/SL</h2>
+  <p id="tpslDesc">Full-position TP/SL. When mark price reaches a trigger, Orderly closes the whole position at market. Fill price can differ from the trigger (slippage/gap).</p>
+  <div class="keybox">
+   <div><label>Position</label><div class="val" id="tpslPos">—</div></div>
+   <div><label>Entry / Mark</label><div class="val" id="tpslEntryMark">—</div></div>
+   <div><label>Current TP/SL</label><div class="val" id="tpslCurrent">—</div></div>
+  </div>
+  <div class="tpsl-grid">
+   <div class="field">
+    <label for="tpslTp">Take profit <span class="num" id="tpslTpHint"></span></label>
+    <div class="input-row"><input id="tpslTp" inputmode="decimal" placeholder="Optional" autocomplete="off"><span>USDC</span></div>
+   </div>
+   <div class="field">
+    <label for="tpslSl">Stop loss <span class="num" id="tpslSlHint"></span></label>
+    <div class="input-row"><input id="tpslSl" inputmode="decimal" placeholder="Optional" autocomplete="off"><span>USDC</span></div>
+   </div>
+  </div>
+  <div class="amount-error" id="tpslError" role="alert"></div>
+  <button class="btn-main" id="tpslSave" onclick="saveTpSl()">Save TP/SL</button>
+  <button class="btn danger" id="tpslCancelBtn" style="width:100%;margin-top:9px;display:none" onclick="cancelTpSl()">Cancel current TP/SL</button>
+  <button class="btn" style="width:100%;margin-top:9px" onclick="closeTpSl()">Close</button>
+  <p class="note">Saving needs quantum authorization. If a TP/SL already exists it is cancelled first, then the new one is placed — if placement fails you will be warned that protection is off.</p>
+ </div>
+</div>
 <div class="overlay" id="quantumOverlay" onclick="if(event.target===this)cancelQuantumAuth()">
  <div class="modal amount-modal" role="dialog" aria-modal="true" aria-labelledby="quantumAuthTitle">
   <div class="eyebrow">QUANTUM AUTHORIZATION REQUIRED</div>
@@ -1103,7 +1599,7 @@ footer{color:var(--dim);font-size:12px;padding:28px 0 12px;border-top:1px solid 
   <p class="note">Orderly accepts a trade-only key for orders and does not verify ML-DSA; this password gate is enforced by QELIUM before release. Contract deposit/exit signatures are verified on-chain by X Layer’s ML-DSA-65 precompile; there is no QELIUM relayer.</p>
  </div>
 </div>
-<div id="toast"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script src="/qelium-live.js?v=7e8978794849"></script>
 <script>
@@ -1116,7 +1612,22 @@ const MARKETS=[
  {sym:'PERP_AVAX_USDC',name:'AVAX',maxLev:10,tick:0.01},{sym:'PERP_ZEC_USDC',name:'ZEC',maxLev:10,tick:0.01},
  {sym:'PERP_HYPE_USDC',name:'HYPE',maxLev:10,tick:0.01},{sym:'PERP_NEAR_USDC',name:'NEAR',maxLev:10,tick:0.1},
  {sym:'PERP_AAVE_USDC',name:'AAVE',maxLev:10,tick:0.01},{sym:'PERP_TAO_USDC',name:'TAO',maxLev:10,tick:0.001},
- {sym:'PERP_INJ_USDC',name:'INJ',maxLev:10,tick:0.01}];
+ {sym:'PERP_INJ_USDC',name:'INJ',maxLev:10,tick:0.01},
+ {sym:'PERP_SUI_USDC',name:'SUI',maxLev:10,tick:1},
+ {sym:'PERP_TRX_USDC',name:'TRX',maxLev:10,tick:1},
+ {sym:'PERP_ARB_USDC',name:'ARB',maxLev:10,tick:1},
+ {sym:'PERP_POL_USDC',name:'POL',maxLev:10,tick:1},
+ {sym:'PERP_MNT_USDC',name:'MNT',maxLev:10,tick:1},
+ {sym:'PERP_MON_USDC',name:'MON',maxLev:10,tick:100},
+ {sym:'PERP_XPL_USDC',name:'XPL',maxLev:10,tick:10},
+ {sym:'PERP_FET_USDC',name:'FET',maxLev:10,tick:1},
+ {sym:'PERP_ONDO_USDC',name:'ONDO',maxLev:10,tick:1},
+ {sym:'PERP_JUP_USDC',name:'JUP',maxLev:10,tick:1},
+ {sym:'PERP_CAKE_USDC',name:'CAKE',maxLev:10,tick:0.1},
+ {sym:'PERP_XMR_USDC',name:'XMR',maxLev:10,tick:0.01},
+ {sym:'PERP_XAU_USDC',name:'XAU',maxLev:10,tick:0.0001},
+ {sym:'PERP_TSLA_USDC',name:'TSLA',maxLev:10,tick:0.01},
+ {sym:'PERP_NVDA_USDC',name:'NVDA',maxLev:10,tick:0.01}];
 /* token logos: self-contained brand marks, no external image dependency */
 const TOK_LOGO={
 OKB:`<img src="/tokens/OKB.png" alt="OKB" width="48" height="48" loading="lazy">`,
@@ -1134,6 +1645,21 @@ NEAR:`<img src="/tokens/NEAR.png" alt="NEAR" width="48" height="48" loading="laz
 AAVE:`<img src="/tokens/AAVE.png" alt="AAVE" width="48" height="48" loading="lazy">`,
 TAO:`<img src="/tokens/TAO.png" alt="TAO" width="48" height="48" loading="lazy">`,
 INJ:`<img src="/tokens/INJ.png" alt="INJ" width="48" height="48" loading="lazy">`,
+SUI:`<img src="/tokens/SUI.png" alt="SUI" width="48" height="48" loading="lazy">`,
+TRX:`<img src="/tokens/TRX.png" alt="TRX" width="48" height="48" loading="lazy">`,
+ARB:`<img src="/tokens/ARB.png" alt="ARB" width="48" height="48" loading="lazy">`,
+POL:`<img src="/tokens/POL.png" alt="POL" width="48" height="48" loading="lazy">`,
+MNT:`<img src="/tokens/MNT.png" alt="MNT" width="48" height="48" loading="lazy">`,
+MON:`<img src="/tokens/MON.png" alt="MON" width="48" height="48" loading="lazy">`,
+XPL:`<img src="/tokens/XPL.png" alt="XPL" width="48" height="48" loading="lazy">`,
+FET:`<img src="/tokens/FET.png" alt="FET" width="48" height="48" loading="lazy">`,
+ONDO:`<img src="/tokens/ONDO.png" alt="ONDO" width="48" height="48" loading="lazy">`,
+JUP:`<img src="/tokens/JUP.png" alt="JUP" width="48" height="48" loading="lazy">`,
+CAKE:`<img src="/tokens/CAKE.png" alt="CAKE" width="48" height="48" loading="lazy">`,
+XMR:`<img src="/tokens/XMR.png" alt="XMR" width="48" height="48" loading="lazy">`,
+XAU:`<img src="/tokens/XAU.png" alt="XAU" width="48" height="48" loading="lazy">`,
+TSLA:`<img src="/tokens/TSLA.png" alt="TSLA" width="48" height="48" loading="lazy">`,
+NVDA:`<img src="/tokens/NVDA.png" alt="NVDA" width="48" height="48" loading="lazy">`,
 '1000PEPE':`<svg viewBox="0 0 48 48" role="img" aria-label="PEPE"><circle cx="24" cy="24" r="24" fill="#3d8130"/><ellipse cx="24" cy="28" rx="15" ry="12" fill="#8fbf5f"/><circle cx="16" cy="17" r="6.5" fill="#8fbf5f"/><circle cx="32" cy="17" r="6.5" fill="#8fbf5f"/><circle cx="16" cy="17" r="3.4" fill="#fff"/><circle cx="32" cy="17" r="3.4" fill="#fff"/><circle cx="16.8" cy="17.6" r="1.7" fill="#17240f"/><circle cx="31.2" cy="17.6" r="1.7" fill="#17240f"/><path d="M14 31c3.5 3.4 16.5 3.4 20 0" fill="none" stroke="#2c5a20" stroke-width="2.4" stroke-linecap="round"/><circle cx="12.5" cy="27" r="1.4" fill="#2c5a20"/><circle cx="35.5" cy="27" r="1.4" fill="#2c5a20"/></svg>`,
 WIF:`<svg viewBox="0 0 48 48" role="img" aria-label="dogwifhat"><circle cx="24" cy="24" r="24" fill="#e8dcc8"/><ellipse cx="24" cy="29" rx="13" ry="11" fill="#c89b6d"/><polygon points="12,24 9,13 19,19" fill="#b5854f"/><polygon points="36,24 39,13 29,19" fill="#b5854f"/><path d="M11 21c1-8 7-13 13-13s12 5 13 13c-8-2.6-18-2.6-26 0z" fill="#e58bb1"/><rect x="10" y="19.5" width="28" height="4.6" rx="2.3" fill="#d96f9e"/><circle cx="18.5" cy="29" r="1.9" fill="#241a10"/><circle cx="29.5" cy="29" r="1.9" fill="#241a10"/><ellipse cx="24" cy="34.5" rx="3.2" ry="2.3" fill="#241a10"/><path d="M24 36.8v2.4M20.5 40.5c2 1.4 5 1.4 7 0" fill="none" stroke="#7a5a36" stroke-width="1.8" stroke-linecap="round"/></svg>`};
 const escHtml=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1150,7 +1676,7 @@ const save=()=>{try{localStorage.removeItem('qelium-perp-v2')}catch(e){}};
 const fmt=(n,d)=>{if(n==null||isNaN(n))return'—';d=d??(Math.abs(n)>=1000?2:Math.abs(n)>=1?3:6);
  return Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})};
 const fmtUsd=n=>{if(n==null||isNaN(n))return'—';const a=Math.abs(n);
- if(a>=1e6)return'$'+(n/1e6).toFixed(2)+'M';if(a>=1e3)return'$'+(n/1e3).toFixed(1)+'K';return'$'+n.toFixed(2)};
+ if(a>=1e12)return'$'+(n/1e12).toFixed(2)+'T';if(a>=1e9)return'$'+(n/1e9).toFixed(2)+'B';if(a>=1e6)return'$'+(n/1e6).toFixed(2)+'M';if(a>=1e3)return'$'+(n/1e3).toFixed(1)+'K';return'$'+n.toFixed(2)};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const chgOf=r=>r&&r['24h_open']?(r.mark_price-r['24h_open'])/r['24h_open']*100:null;
 const priceOf=m=>live[m.sym]?.mark_price??null;
@@ -1200,7 +1726,7 @@ function route(){
  document.querySelectorAll('#rail button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
  window.scrollTo(0,0);
  if(id==='home')renderLanding();
- if(id==='trade'){drawChart();renderAll()}
+ if(id==='trade'){drawChart();renderAll();if(typeof spotApplyDeepLink==='function')spotApplyDeepLink()}
  if(id==='markets')renderMarkets();
  if(id==='profile')renderProfile();
  if(id==='quantum')renderQuantum();
@@ -1245,7 +1771,7 @@ async function loadFutures(){
   if(p)prevMark=p;
   const lt=$('liveTag');
   if(lt){lt.classList.remove('stale');lt.textContent='MAINNET · Orderly · fetched '+new Date().toLocaleTimeString('en-GB')}
- }catch(e){const lt=$('liveTag');if(lt){lt.classList.add('stale');lt.textContent='MAINNET · Orderly · data unavailable — last values only'}}finally{futuresBusy=false}
+ }catch(e){const lt=$('liveTag');if(lt){lt.classList.add('stale');lt.textContent='MAINNET · Orderly · stale — last values'}}finally{futuresBusy=false}
  renderAll();if($('page-trade').classList.contains('active'))drawChart();
  if($('page-markets').classList.contains('active'))renderMarkets();
  if($('page-profile').classList.contains('active'))renderProfile();
@@ -1292,7 +1818,9 @@ function renderMktDrop(){
  let rows=MARKETS.map(m=>{const r=live[m.sym];
   return{m,r,ch:chgOf(r),d:r?r.mark_price-r['24h_open']:null}});
  if(mktCat==='fav')rows=rows.filter(x=>mktFavs.has(x.m.sym));
- if(mktCat==='stocks'||mktCat==='tradfi')rows=[];
+ if(mktCat==='stocks')rows=rows.filter(x=>['TSLA','NVDA'].includes(x.m.name));
+ if(mktCat==='tradfi')rows=rows.filter(x=>x.m.name==='XAU');
+ if(mktCat==='crypto')rows=rows.filter(x=>!['TSLA','NVDA','XAU'].includes(x.m.name));
  if(q)rows=rows.filter(x=>(x.m.name+'-PERP').includes(q));
  const val=x=>mktDropSort.key==='name'?x.m.name
   :mktDropSort.key==='price'?(x.r?.mark_price??-1)
@@ -1301,9 +1829,9 @@ function renderMktDrop(){
   return(typeof va==='string'?va.localeCompare(vb):va-vb)*mktDropSort.dir});
  $('mktDropEmpty').hidden=rows.length>0;
  $('mktDropEmpty').textContent=mktCat==='fav'?'No favorites yet — tap ☆ on a market.'
-  :(mktCat==='stocks'||mktCat==='tradfi')?'No '+(mktCat==='stocks'?'stock':'TradFi')+' markets yet — listed markets are Orderly mainnet crypto markets.'
+  :(mktCat==='stocks'||mktCat==='tradfi')?'No market matches your search.'
   :'No market matches your search.';
- $('mktDropBody').innerHTML=rows.map(({m,r,ch,d})=>`<tr class="${m===cur?'sel':''}" onclick="pickMarket('${m.sym}')">
+ $('mktDropBody').innerHTML=rows.map(({m,r,ch,d})=>`<tr class="${m===cur?'sel':''}" tabindex="0" onclick="pickMarket('${m.sym}')" onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();pickMarket('${m.sym}')}">
   <td><button class="fav-star${mktFavs.has(m.sym)?' on':''}" title="Favorite"
     onclick="toggleFav('${m.sym}',event)">${mktFavs.has(m.sym)?'★':'☆'}</button><span class="mkt-cell" style="display:inline-flex">${tokLogo(m.name,'md')}<b>${m.name}-PERP</b></span><span class="lev-badge">${m.maxLev}x</span></td>
   <td class="r num">${r?'$'+fmt(r.mark_price):'—'}</td>
@@ -1348,7 +1876,7 @@ function renderStats(){const r=live[cur.sym],ch=chgOf(r);
  $('limitHint').textContent=r?'mark '+fmt(r.mark_price):'';
  const lt=$('liveTag');
  if(lt&&futuresUpdatedAt&&priceStale(cur)){lt.classList.add('stale');
-  lt.textContent='MAINNET · Orderly · '+cur.name+' price stale '+(priceAgeMs(cur)===Infinity?'':Math.round(priceAgeMs(cur)/1000)+'s')}
+  lt.textContent='MAINNET · Orderly · stale '+(priceAgeMs(cur)===Infinity?'':Math.round(priceAgeMs(cur)/1000)+'s')}
 }
 function drawChart(){
  const cv=$('chart');if(!cv||!candles.length)return;
@@ -1385,9 +1913,13 @@ function renderBook(){const p=priceOf(cur);if(!p){$('book').innerHTML='<div clas
  $('book').innerHTML=rows(1).reverse().join('')+
   `<div class="mid num">${fmt(p)}</div>`+rows(-1).join('')}
 function setSide(s){side=s;$('btnLong').classList.toggle('active',s==='long');
- $('btnShort').classList.toggle('active',s==='short');updateMainBtn()}
+ $('btnShort').classList.toggle('active',s==='short');
+ $('btnLong').setAttribute('aria-pressed',String(s==='long'));
+ $('btnShort').setAttribute('aria-pressed',String(s==='short'));updateMainBtn();if(typeof renderTpSlHints==='function')renderTpSlHints()}
 function setType(t){otype=t;$('typeMarket').classList.toggle('active',t==='market');
  $('typeLimit').classList.toggle('active',t==='limit');
+ $('typeMarket').setAttribute('aria-pressed',String(t==='market'));
+ $('typeLimit').setAttribute('aria-pressed',String(t==='limit'));
  $('limitField').style.display=t==='limit'?'block':'none';renderSummary()}
 function setPct(p){const free=qFree();if(free==null){openConnect();return}
  $('margin').value=(free*p/100).toFixed(2);renderSummary()}
@@ -1402,19 +1934,20 @@ function renderSummary(){$('levLabel').textContent=$('lev').value+'x';const m=or
  $('sumSize').textContent=m?fmt(m.qty,4)+' '+cur.name+' · '+fmtUsd(m.notional):'—';
  $('sumEntry').textContent=m?fmt(m.entry):'—';
  $('sumLiq').textContent=m?fmt(m.liq):'—';
- $('sumFee').textContent=m?fmt(m.fee,4)+' USDC':'—'}
+ $('sumFee').textContent=m?fmt(m.fee,4)+' USDC':'—';if(typeof renderTpSlHints==='function')renderTpSlHints()}
 const pnlOf=p=>{if(p.upnl!=null&&!isNaN(p.upnl))return p.upnl;const m=MARKETS.find(x=>x.name===p.market);const px=m?priceOf(m):null;
  if(!px)return 0;return (p.side==='long'?px-p.entry:p.entry-px)*p.qty};
 function posTable(list,closable){
  if(!list.length)return'<div class="empty">No open positions yet.</div>';
- return`<div class="scrollx"><table><thead><tr><th>Market</th><th>Side</th><th>Size</th><th>Entry</th><th>Mark</th><th>Margin</th><th>PnL</th><th></th></tr></thead><tbody>`+
+ return`<div class="scrollx"><table><thead><tr><th>Market</th><th>Side</th><th>Size</th><th>Entry</th><th>Mark</th><th>Margin</th><th>PnL</th><th>TP/SL</th><th></th></tr></thead><tbody>`+
  list.map(p=>{const i=state.positions.indexOf(p),m=MARKETS.find(x=>x.name===p.market),px=m?priceOf(m):null,pnl=pnlOf(p);
   return`<tr><td><div class="mkt-cell">${tokLogo(p.market,'md')}<div><b>${esc(p.market)}-PERP</b><br><small style="color:var(--dim)">${Number(p.lev)>0?Number(p.lev)+'x':'—'} ${p.marginMode==='CROSS'?'cross':p.marginMode==='ISOLATED'?'isolated (requested)':'margin mode unknown'}</small></div></div></td>
   <td><span class="tag ${p.side==='short'?'short':'long'}">${p.side==='short'?'SHORT':'LONG'}</span></td>
   <td class="num">${fmt(p.qty,4)}</td><td class="num">${fmt(p.entry)}</td><td class="num">${fmt(px)}</td>
   <td class="num">${fmt(p.margin,2)}</td>
   <td class="num ${pnl>=0?'up':'down'}">${pnl>=0?'+':''}${fmt(pnl,2)}</td>
-  <td>${closable?`<button class="btn sm" onclick="closePosition(${i})">Close position</button>`:''}</td></tr>`}).join('')+
+  <td class="tpsl-cell">${typeof tpslCell==='function'?tpslCell(p):'—'}</td>
+  <td>${closable?`<span class="pos-actions"><button class="btn sm" onclick="openTpSl(${i})">TP/SL</button><button class="btn sm" onclick="closePosition(${i})">Close position</button></span>`:''}</td></tr>`}).join('')+
  '</tbody></table></div>'}
 function histTable(list){
  if(!list.length)return'<div class="empty">No session activity yet. This is not a complete account history.</div>';
@@ -1443,7 +1976,7 @@ function renderPositions(){
   state.orders.map((o,i)=>`<tr><td><div class="mkt-cell">${tokLogo(o.market,'md')}<b>${esc(o.market)}-PERP</b></div></td><td><span class="tag ${o.side==='short'?'short':'long'}">${o.side==='short'?'SHORT':'LONG'}</span></td>
   <td class="num">${fmt(o.entry)}</td><td class="num">${fmt(o.margin,2)}</td>
   <td><button class="btn sm danger" onclick="cancelOrder(${i})">Cancel</button></td></tr>`).join('')+'</tbody></table></div>'
-  :'<div class="empty">No open orders.</div>');
+  :'<div class="empty">No open orders.</div>')+(typeof algoOrdersHtml==='function'?algoOrdersHtml():'');
  else if(tab==='history')b.innerHTML=histTable(state.history);
  else b.innerHTML=intentTable(state.intents);
 }
@@ -1551,14 +2084,14 @@ function renderMarkets(){
  const q=($('mktSearch').value||'').toLowerCase();
  const key={vol:x=>x.r?.['24h_amount']||0,chg:x=>x.ch||0,fund:x=>Math.abs(x.r?.est_funding_rate||0)}[mktSort];
  $('mktBody').innerHTML=rows.filter(x=>x.m.name.toLowerCase().includes(q))
-  .sort((a,b)=>key(b)-key(a)).map(({m,r,ch})=>`<tr>
+  .sort((a,b)=>key(b)-key(a)).map(({m,r,ch})=>`<tr tabindex="0" onclick="selectMarket('${m.sym}');go('trade')" onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();selectMarket('${m.sym}');go('trade')}">
   <td><div class="mkt-cell">${tokLogo(m.name,'md')}<div><b>${m.name}-PERP</b><br><small style="color:var(--dim)">Perpetual · USDC</small></div></div></td>
   <td class="num"><b>${fmt(r?.mark_price)}</b></td>
-  <td class="num ${ch>=0?'up':'down'}">${ch==null?'—':(ch>=0?'+':'')+ch.toFixed(2)+'%'}</td>
-  <td class="num">${fmtUsd(r?.['24h_amount'])}</td>
-  <td class="num ${r?.est_funding_rate>=0?'up':'down'}">${r?(r.est_funding_rate*100).toFixed(4)+'%':'—'}</td>
-  <td class="num">${r?fmt(r.open_interest,2)+' '+m.name:'—'}</td>
-  <td class="num">${m.maxLev}x</td>
+  <td class="num hide-xxs ${ch>=0?'up':'down'}">${ch==null?'—':(ch>=0?'+':'')+ch.toFixed(2)+'%'}</td>
+  <td class="num hide-xs">${fmtUsd(r?.['24h_amount'])}</td>
+  <td class="num hide-xs ${r?.est_funding_rate>=0?'up':'down'}">${r?(r.est_funding_rate*100).toFixed(4)+'%':'—'}</td>
+  <td class="num hide-xs">${r?fmt(r.open_interest,2)+' '+m.name:'—'}</td>
+  <td class="num hide-xs">${m.maxLev}x</td>
   <td><button class="btn sm primary" onclick="selectMarket('${m.sym}');go('trade')">Trade</button></td></tr>`).join('')
   ||'<tr><td colspan="8" class="empty">No market matches.</td></tr>';
 }
@@ -1632,6 +2165,7 @@ function fmtOKB(weiHex){
   return whole.toString()+(frac?'.'+frac:'')+' OKB'}catch(e){return '— OKB'}
 }
 function renderWallet(){
+ if(typeof spotOnWalletChange==='function')spotOnWalletChange();
  const onX=wallet.chainId===XLAYER.chainIdNum;
  renderConnect();
  $('wmAddr').textContent=wallet.address||'—';
@@ -1802,7 +2336,10 @@ route();renderAll();loadCandles();loadFutures();
  else (function frame(now){if(!paused&&!document.hidden&&$('page-home').classList.contains('active'))render(now);requestAnimationFrame(frame)})(performance.now());
 })();
 
-setInterval(loadFutures,3000);
+let futuresTimer=null;
+function futuresTick(){const fast=!document.hidden&&['page-trade','page-markets','page-home'].some(id=>$(id).classList.contains('active'));
+ loadFutures();clearTimeout(futuresTimer);futuresTimer=setTimeout(futuresTick,fast?3000:20000)}
+futuresTimer=setTimeout(futuresTick,3000);
 setInterval(()=>{if($('page-trade').classList.contains('active')&&!document.hidden)loadCandles()},30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){
  loadFutures();if($('page-trade').classList.contains('active'))loadCandles()}});
@@ -1821,7 +2358,7 @@ const LIVE={chainId:196,factory:'0x30d508fB4432E445cd5459e102a8A1e412059812',
  usdc:'0xB6CEceAB302E2E4948951eE7843FC24E92933061',
  usdcHash:'0xd6aca1be9729c13d677335161321649cccae6a591554772516700f986f942eaa',
  broker:'qelium',api:'/api/orderly',
- rpc:(location.protocol.startsWith('http')?location.origin+'/api/rpc':'https://rpc.xlayer.tech')};
+ rpc:(typeof location!=='undefined'&&location.protocol.startsWith('http')?location.origin+'/api/rpc':'https://rpc.xlayer.tech')};
 let liveAcct=null;try{liveAcct=JSON.parse(localStorage.getItem('qelium-live-v1'))}catch(e){}
 let liveKeys=null; /* unlocked secrets, memory only */
 let liveBusy=false;
@@ -1832,10 +2369,10 @@ let identityBusy=false,keyManageBusy=false,tradeBusy=false,fundBusy=false;
 let quantumAuthResolve=null,quantumAuthBusy=false,quantumAuthSnapshot=null;
 window.__qFundBusy=false;
 let pendingBackup=null,pendingSetupAfterBackup=false,backupSavedConfirmed=false;
-let liveData={holding:null,free:null,equity:null,rows:[],orders:[],ordersTruncated:false,keyBlocked:null,contractUsdc:null,walletUsdc:null,contractUsdcMicro:null,walletUsdcMicro:null};
+let liveData={holding:null,free:null,equity:null,rows:[],orders:[],ordersTruncated:false,algoOrders:[],algoError:false,algoTruncated:false,keyBlocked:null,contractUsdc:null,walletUsdc:null,contractUsdcMicro:null,walletUsdcMicro:null};
 let liveGen=0,setupVerifiedFor=null;
 window.__qLiveData=liveData;
-function resetLiveData(){liveGen++;liveData={holding:null,free:null,equity:null,rows:[],orders:[],ordersTruncated:false,keyBlocked:null,contractUsdc:null,walletUsdc:null,contractUsdcMicro:null,walletUsdcMicro:null};window.__qLiveData=liveData}
+function resetLiveData(){liveGen++;liveData={holding:null,free:null,equity:null,rows:[],orders:[],ordersTruncated:false,algoOrders:[],algoError:false,algoTruncated:false,keyBlocked:null,contractUsdc:null,walletUsdc:null,contractUsdcMicro:null,walletUsdcMicro:null};window.__qLiveData=liveData}
 const PENDING_ORDER_KEY='qelium-pending-order-v1';
 function clearBackupModalState(){try{const o=$('backupOverlay');if(o)o.classList.remove('open');
   if($('backupText'))$('backupText').value=''}catch(e){}
@@ -3050,6 +3587,24 @@ async function fetchOpenOrders(){
  }
  const truncated=(total!=null&&rows.length<total)||(total==null&&rows.length>=2000);
  return{success:true,rows,truncated,total}}
+/* TP/SL algo orders with the same pagination discipline as open orders:
+   one size=100 page could silently hide TP/SL beyond it, and a hidden
+   TP/SL would not be cancelled/replaced — flag truncation explicitly. */
+async function fetchAlgoOrders(){
+ const size=100;let page=1,rows=[],total=null;
+ while(page<=20){
+  const r=await authApi('GET','/v1/algo/orders?status=INCOMPLETE&page='+page+'&size='+size);
+  if(!r.json||!r.json.success)return{success:false,rows:[],truncated:false};
+  const batch=(r.json.data&&r.json.data.rows)||[];
+  rows=rows.concat(batch);
+  const meta=r.json.data&&r.json.data.meta;
+  total=meta&&Number.isFinite(meta.total)?meta.total:null;
+  if(total!=null){if(rows.length>=total)break}
+  else if(batch.length<size)break;
+  page++;
+ }
+ const truncated=(total!=null&&rows.length<total)||(total==null&&rows.length>=2000);
+ return{success:true,rows,truncated,total}}
 /* A persisted close client_order_id must not outlive its position: if the
    close actually landed (response lost) and the user later reopens the
    same size, reusing the id could make Orderly deduplicate the new close. */
@@ -3064,6 +3619,12 @@ function clearClosePendingIfGone(rows){
    Math.abs(Math.abs(r.position_qty)-f[3])<=Math.max(1e-9,Math.abs(f[3])*1e-9));
   if(!stillOpen)localStorage.removeItem(PENDING_ORDER_KEY);
  }catch(e){}}
+async function readContractWalletUsdc(){
+ const usdc=new E.Contract(LIVE.usdc,ERC20_ABI,rpcProvider());
+ const[contractMicro,walletMicro]=await Promise.all([
+  usdc.balanceOf(liveAcct.account),
+  wallet.address?usdc.balanceOf(wallet.address):Promise.resolve(null)]);
+ return{contractMicro,walletMicro}}
 async function refreshLive(){
  if(!liveAcct||!liveAcct.account||!liveKeys)return;
  /* Snapshot everything this refresh belongs to BEFORE the first await,
@@ -3101,7 +3662,7 @@ async function refreshLive(){
   :(setup.keyExpiresAt&&setup.keyExpiresAt<=Date.now())?'expired':null;
  if(keyBlocked||!setup.keyAdded){
   liveData.holding=null;liveData.free=null;liveData.equity=null;
-  liveData.rows=[];liveData.orders=[];liveData.ordersTruncated=false;
+  liveData.rows=[];liveData.orders=[];liveData.ordersTruncated=false;liveData.algoOrders=[];liveData.algoError=false;liveData.algoTruncated=false;
   liveData.keyBlocked=keyBlocked;
   state.positions=[];state.orders=[];state.avail=0;
   window.__qLiveReady=false;
@@ -3111,13 +3672,14 @@ async function refreshLive(){
   renderBalances();return}
  liveData.keyBlocked=null;
  try{
-  const[h,p,o]=await Promise.all([authApi('GET','/v1/client/holding'),
-   authApi('GET','/v1/positions'),fetchOpenOrders()]);
+  const[h,p,o,al]=await Promise.all([authApi('GET','/v1/client/holding'),
+   authApi('GET','/v1/positions'),fetchOpenOrders(),
+   fetchAlgoOrders().catch(()=>null)]);
   if(!still())return;
   if(!h.json.success||!p.json.success||!o.success){
    window.__qLiveReady=false;
    liveData.holding=null;liveData.free=null;liveData.equity=null;
-   liveData.rows=[];liveData.orders=[];liveData.ordersTruncated=false;
+   liveData.rows=[];liveData.orders=[];liveData.ordersTruncated=false;liveData.algoOrders=[];liveData.algoError=false;liveData.algoTruncated=false;
    state.positions=[];state.orders=[];state.avail=0;
    liveStatus('<b>Live account refresh failed or trading key not accepted.</b> Orderly balances are hidden instead of showing stale values; contract and wallet USDC above still refresh. Check connection or use <b>Renew trading key</b> in Profile.');
    renderBalances();return}
@@ -3130,6 +3692,9 @@ async function refreshLive(){
   liveData.equity=p.json.data?.account_value??null;
   liveData.rows=rows;liveData.orders=orders;
   liveData.ordersTruncated=!!o.truncated;
+  liveData.algoError=!(al&&al.success);
+  liveData.algoTruncated=!!(al&&al.truncated);
+  liveData.algoOrders=liveData.algoError?[]:parseAlgoOrders(al.rows||[]);
   clearClosePendingIfGone(rows);
   if(liveData.free!=null)state.avail=liveData.free;
   state.positions=rows.map(r=>{
@@ -3213,15 +3778,24 @@ async function mainAction(){
   if(Math.abs(m.entry-mark)/mark>0.20){
    toast('<b>Limit price too far from mark.</b><br>Your limit '+fmt(m.entry)+' is more than 20% away from mark '+fmt(mark)+' — likely a typo. No order was sent.');
    return}}
+ const tpsl=readEntryTpSl(m.entry);
+ if(tpsl.error){toast('<b>TP/SL invalid.</b><br>'+esc(tpsl.error));return}
  const btn=$('mainBtn');if(btn.disabled)return;btn.disabled=true;btn.textContent='Quantum authorization…';
  try{
   const orderSide=side,orderType=otype,market=cur;
-  const body=Object.freeze({symbol:market.sym,order_type:orderType==='limit'?'LIMIT':'MARKET',
+  const cid=pendingOrderId(JSON.stringify(
+    [market.sym,orderSide,orderType,qty,orderType==='limit'?m.entry:null,m.lev,tpsl.tp,tpsl.sl]));
+  const body=tpsl.on?Object.freeze([Object.freeze({symbol:market.sym,algo_type:'BRACKET',
+   quantity:qty,side:orderSide==='long'?'BUY':'SELL',
+   type:orderType==='limit'?'LIMIT':'MARKET',margin_mode:'ISOLATED',
+   client_order_id:cid,
+   ...(orderType==='limit'?{price:m.entry}:{}),
+   child_orders:[positionalTpSl(market.sym,orderSide,tpsl.tp,tpsl.sl)]})])
+  :Object.freeze({symbol:market.sym,order_type:orderType==='limit'?'LIMIT':'MARKET',
    side:orderSide==='long'?'BUY':'SELL',order_quantity:qty,margin_mode:'ISOLATED',
-   client_order_id:pendingOrderId(JSON.stringify(
-    [market.sym,orderSide,orderType,qty,orderType==='limit'?m.entry:null,m.lev])),
+   client_order_id:cid,
    ...(orderType==='limit'?{order_price:m.entry}:{})});
-  const detail=`${orderSide.toUpperCase()} ${market.name}-PERP ${m.lev}x · margin ${fmt(qty*m.entry/m.lev,2)} USDC · notional ${fmt(qty*m.entry,2)} USDC · qty ${qty} @ ${fmt(m.entry)} · fee est. ${fmt(qty*m.entry*0.0003,4)} USDC · isolated margin requested (separation unverified)`;
+  const detail=`${orderSide.toUpperCase()} ${market.name}-PERP ${m.lev}x · margin ${fmt(qty*m.entry/m.lev,2)} USDC · notional ${fmt(qty*m.entry,2)} USDC · qty ${qty} @ ${fmt(m.entry)} · fee est. ${fmt(qty*m.entry*0.0003,4)} USDC · isolated margin requested (separation unverified)`+(tpsl.on?` · TP/SL full position: TP ${tpsl.tp?fmt(tpsl.tp):'—'} / SL ${tpsl.sl?fmt(tpsl.sl):'—'} (mark trigger, market close)`:'');
   const action=orderType==='limit'?'Place limit order':(orderSide==='long'?'Open LONG':'Open SHORT');
   if(!(await quantumAuthorize(action,detail))){toast('<b>Cancelled.</b> No order was sent.');return}
   if(priceStale(market)){
@@ -3229,17 +3803,19 @@ async function mainAction(){
   if(orderType==='limit'){const mark2=priceOf(market);
    if(!mark2||Math.abs(m.entry-mark2)/mark2>0.20){
     toast('<b>Limit price too far from mark.</b><br>The mark moved while you authorized. No order was sent.');return}}
+  if(tpsl.on){const err2=validateTpSl(orderSide,m.entry,priceOf(market),tpsl.tp,tpsl.sl);
+   if(err2){toast('<b>TP/SL no longer valid.</b><br>'+esc(err2)+' No order was sent.');return}}
   if(liveData.free!=null&&m.margin>liveData.free+0.01){
    toast('<b>Margin exceeds free collateral</b> ('+fmt(liveData.free,2)+' USDC). No order was sent.');return}
   btn.textContent='Setting '+m.lev+'x leverage (isolated flag)…';
   await setOrderlyLeverage(market.sym,m.lev);
   btn.textContent='Signing intent…';
   await signIntent(action,detail,null,{body,margin:m.margin,leverage:m.lev,entry:m.entry});
-  const res=await authApi('POST','/v1/order',body);
-  if(res.status<500&&res.json&&typeof res.json.success==='boolean')clearPendingOrder(body.client_order_id);
+  const res=await authApi('POST',tpsl.on?'/v1/algo/order':'/v1/order',body);
+  if(res.status<500&&res.json&&typeof res.json.success==='boolean')clearPendingOrder(cid);
   if(!res.json.success)throw new Error(JSON.stringify(res.json).slice(0,220));
   state.history.unshift({t:Date.now(),action:(orderType==='limit'?'Limit order':'Open '+orderSide),
-   detail:detail+' · order '+res.json.data.order_id,amount:-m.margin});
+   detail:detail+' · order '+((res.json.data&&(res.json.data.order_id||res.json.data.algo_order_id))||''),amount:-m.margin});
   save();
   toast('<b>Order released to Orderly mainnet.</b><br>'+esc(detail));
   await new Promise(r=>setTimeout(r,2500));await refreshLive();
@@ -3296,6 +3872,196 @@ async function cancelOrder(i){
  }catch(e){toast('<b>Cancel failed.</b><br>'+esc((e.message||'').slice(0,200)))}
  }finally{tradeBusy=false;releaseOp('trade')}
 }
+
+/* ---- TP/SL (Orderly algo orders) ---- */
+function toggleTpSl(){const on=$('tpslOn').checked;
+ $('tpslFields').style.display=on?'grid':'none';
+ $('tpslNote').style.display=on?'':'none';renderTpSlHints()}
+function renderTpSlHints(){const m=orderMath(),e=m?m.entry:priceOf(cur);
+ const tp=$('tpHint'),sl=$('slHint');if(!tp)return;
+ tp.textContent=e?(side==='long'?'above '+fmt(e):'below '+fmt(e)):'';
+ sl.textContent=e?(side==='long'?'below '+fmt(e):'above '+fmt(e)):''}
+/* Validate a TP/SL pair against entry + current mark. Returns error string or null. */
+function validateTpSl(posSide,entry,mark,tp,sl){
+ if(tp==null&&sl==null)return'Enter a take-profit and/or stop-loss price.';
+ for(const[v,n]of[[tp,'Take profit'],[sl,'Stop loss']]){
+  if(v!=null&&(!(v>0)||v<entry/10||v>entry*10))
+   return n+' price looks like a typo (outside 0.1x–10x of entry '+fmt(entry)+').';}
+ if(posSide==='long'){
+  if(tp!=null&&tp<=entry)return'Long take profit must be above entry '+fmt(entry)+'.';
+  if(sl!=null&&sl>=entry)return'Long stop loss must be below entry '+fmt(entry)+'.';
+  if(mark){if(tp!=null&&tp<=mark)return'Take profit is already at/below mark '+fmt(mark)+' — it would trigger immediately.';
+   if(sl!=null&&sl>=mark)return'Stop loss is already at/above mark '+fmt(mark)+' — it would trigger immediately.';}
+ }else{
+  if(tp!=null&&tp>=entry)return'Short take profit must be below entry '+fmt(entry)+'.';
+  if(sl!=null&&sl<=entry)return'Short stop loss must be above entry '+fmt(entry)+'.';
+  if(mark){if(tp!=null&&tp>=mark)return'Take profit is already at/above mark '+fmt(mark)+' — it would trigger immediately.';
+   if(sl!=null&&sl<=mark)return'Stop loss is already at/below mark '+fmt(mark)+' — it would trigger immediately.';}
+ }
+ return null}
+function readEntryTpSl(entry){
+ if(!$('tpslOn')||!$('tpslOn').checked)return{on:false,tp:null,sl:null};
+ const rawTp=$('tpPrice').value.trim(),rawSl=$('slPrice').value.trim();
+ const tp=rawTp?parseStrictAmount(rawTp):null,sl=rawSl?parseStrictAmount(rawSl):null;
+ if(rawTp&&tp==null)return{on:true,error:'Take profit must be a plain number (max 6 decimals).'};
+ if(rawSl&&sl==null)return{on:true,error:'Stop loss must be a plain number (max 6 decimals).'};
+ const err=validateTpSl(side,entry,priceOf(cur),tp,sl);
+ return err?{on:true,error:err}:{on:true,tp,sl}}
+function positionalTpSl(sym,posSide,tp,sl){
+ const closeSide=posSide==='long'?'SELL':'BUY',kids=[];
+ if(tp!=null)kids.push({symbol:sym,algo_type:'TAKE_PROFIT',side:closeSide,
+  type:'CLOSE_POSITION',trigger_price_type:'MARK_PRICE',trigger_price:tp,reduce_only:true});
+ if(sl!=null)kids.push({symbol:sym,algo_type:'STOP_LOSS',side:closeSide,
+  type:'CLOSE_POSITION',trigger_price_type:'MARK_PRICE',trigger_price:sl,reduce_only:true});
+ return{symbol:sym,algo_type:'POSITIONAL_TP_SL',trigger_price_type:'MARK_PRICE',child_orders:kids}}
+/* Normalize GET /v1/algo/orders rows: keep standalone position TP/SL roots
+   that carry TP/SL legs, extracting trigger prices from nested child_orders
+   recursively. BRACKET roots (entry + TP/SL, possibly unfilled) and any
+   bracket child row are NOT position TP/SL: counting them would show
+   protection that does not exist yet and let save/cancel replace or cancel
+   the entry bracket itself. */
+function parseAlgoOrders(rows){
+ const out=[];
+ const legs=(node,acc)=>{if(!node||typeof node!=='object')return acc;
+  if(node.algo_type==='TAKE_PROFIT'&&node.trigger_price!=null)acc.tp=Number(node.trigger_price);
+  if(node.algo_type==='STOP_LOSS'&&node.trigger_price!=null)acc.sl=Number(node.trigger_price);
+  (node.child_orders||[]).forEach(c=>legs(c,acc));return acc};
+ for(const r of rows||[]){
+  if(r.algo_type==='BRACKET'||r.parent_algo_order_id)continue;
+  const acc=legs(r,{tp:null,sl:null});
+  const isRoot=['POSITIONAL_TP_SL','TP_SL','TAKE_PROFIT','STOP_LOSS'].includes(r.algo_type);
+  if(!isRoot||(acc.tp==null&&acc.sl==null))continue;
+  out.push({id:r.algo_order_id||r.order_id,sym:r.symbol,algoType:r.algo_type,
+   tp:acc.tp,sl:acc.sl,side:r.side||null,status:r.algo_status||r.status||null,t:r.created_time||null});
+ }
+ return out}
+function algoFor(sym){return (liveData.algoOrders||[]).filter(a=>a.sym===sym)}
+function tpslCell(p){
+ if(liveData.algoError)return'<span title="TP/SL list unavailable">?</span>';
+ const list=algoFor(p.sym||('PERP_'+p.market+'_USDC'));
+ if(!list.length)return'—';
+ const tp=list.map(a=>a.tp).find(v=>v!=null),sl=list.map(a=>a.sl).find(v=>v!=null);
+ return`<span class="tp">TP ${tp!=null?fmt(tp):'—'}</span><br><span class="sl">SL ${sl!=null?fmt(sl):'—'}</span>`}
+function algoOrdersHtml(){
+ const list=liveData.algoOrders||[];
+ if(liveData.algoError)return'<div class="empty" style="margin-top:10px">TP/SL algo orders could not be loaded — do not assume none exist.</div>';
+ const truncWarn=liveData.algoTruncated?'<div class="setup-required" style="margin-top:10px"><b>TP/SL list may be truncated.</b> More TP/SL algo orders exist than shown here — a hidden TP/SL would not be cancelled or replaced. Check carefully before saving or cancelling TP/SL.</div>':'';
+ if(!list.length)return truncWarn;
+ return truncWarn+`<h3 style="margin:16px 0 8px;font-size:14px">TP/SL algo orders</h3><div class="scrollx"><table><thead><tr><th>Market</th><th>Type</th><th>TP trigger</th><th>SL trigger</th><th></th></tr></thead><tbody>`+
+  list.map((a,i)=>{const m=MARKETS.find(x=>x.sym===a.sym);
+   return`<tr><td><div class="mkt-cell">${tokLogo(m?m.name:'?','md')}<b>${esc(m?m.name:a.sym)}-PERP</b></div></td>
+   <td>${esc(a.algoType)}</td><td class="num up">${a.tp!=null?fmt(a.tp):'—'}</td>
+   <td class="num down">${a.sl!=null?fmt(a.sl):'—'}</td>
+   <td><button class="btn sm danger" onclick="cancelAlgoOrder(${i})">Cancel TP/SL</button></td></tr>`}).join('')+
+  '</tbody></table></div>'}
+let tpslPos=null;
+function openTpSl(i){
+ const p=state.positions[i];if(!p)return;
+ tpslPos={...p,sym:p.sym||('PERP_'+p.market+'_USDC')};
+ const m=MARKETS.find(x=>x.sym===tpslPos.sym),mark=m?priceOf(m):null;
+ const cur=algoFor(tpslPos.sym);
+ const tp=cur.map(a=>a.tp).find(v=>v!=null),sl=cur.map(a=>a.sl).find(v=>v!=null);
+ $('tpslTitle').textContent='TP/SL — '+p.market+'-PERP';
+ $('tpslPos').textContent=p.side.toUpperCase()+' · qty '+p.qty;
+ $('tpslEntryMark').textContent=fmt(p.entry)+' / '+(mark?fmt(mark):'—');
+ $('tpslCurrent').textContent=liveData.algoError?'could not load':(cur.length?('TP '+(tp!=null?fmt(tp):'—')+' · SL '+(sl!=null?fmt(sl):'—')):'none')+(liveData.algoTruncated?' · list may be truncated':'');
+ $('tpslTp').value=tp!=null?tp:'';$('tpslSl').value=sl!=null?sl:'';
+ $('tpslTpHint').textContent=p.side==='long'?'above entry':'below entry';
+ $('tpslSlHint').textContent=p.side==='long'?'below entry':'above entry';
+ $('tpslCancelBtn').style.display=cur.length?'':'none';
+ const err=$('tpslError');err.textContent='';err.classList.remove('show');
+ $('tpslOverlay').classList.add('open');
+ setTimeout(()=>$('tpslTp').focus(),60)}
+function closeTpSl(){$('tpslOverlay').classList.remove('open');tpslPos=null}
+function tpslFail(msg){const e=$('tpslError');e.textContent=msg;e.classList.add('show')}
+function positionStillMatches(p){
+ return state.positions.some(x=>(x.sym||('PERP_'+x.market+'_USDC'))===p.sym&&x.side===p.side&&x.qty===p.qty&&
+  Math.abs(Number(x.entry)-Number(p.entry))<=Math.max(1e-9,Math.abs(Number(p.entry))*1e-9))}
+function algoListBlocked(){return liveData.algoError?'TP/SL list could not be loaded — refresh before saving or cancelling TP/SL, so existing protection is not duplicated or missed.'
+ :liveData.algoTruncated?'TP/SL list may be truncated — refresh before saving or cancelling TP/SL, so a hidden TP/SL is not duplicated or missed.':null}
+async function saveTpSl(){
+ const p=tpslPos;if(!p)return;
+ const blocked=algoListBlocked();if(blocked)return tpslFail(blocked);
+ const rawTp=$('tpslTp').value.trim(),rawSl=$('tpslSl').value.trim();
+ const tp=rawTp?parseStrictAmount(rawTp):null,sl=rawSl?parseStrictAmount(rawSl):null;
+ if(rawTp&&tp==null)return tpslFail('Take profit must be a plain number (max 6 decimals).');
+ if(rawSl&&sl==null)return tpslFail('Stop loss must be a plain number (max 6 decimals).');
+ const m=MARKETS.find(x=>x.sym===p.sym),mark=m?priceOf(m):null;
+ if(!mark||priceStale(m))return tpslFail('Mark price is stale — wait for a fresh price, then save.');
+ const err=validateTpSl(p.side,p.entry,mark,tp,sl);
+ if(err)return tpslFail(err);
+ if(tradeBusy)return tpslFail('Another order action is in progress.');
+ tradeBusy=true;
+ if(!(await claimOp('trade'))){tradeBusy=false;return}
+ try{
+  if(!(await requireSetup('setting TP/SL')))return;
+  const existing=algoFor(p.sym);
+  const est=v=>v==null?'—':((p.side==='long'?v-p.entry:p.entry-v)*p.qty>=0?'+':'')+fmt((p.side==='long'?v-p.entry:p.entry-v)*p.qty,2)+' USDC est.';
+  const detail=`SET TP/SL ${p.side.toUpperCase()} ${p.market}-PERP qty ${p.qty} · entry ${fmt(p.entry)} · mark ${fmt(mark)} · TP ${tp?fmt(tp)+' ('+est(tp)+')':'none'} · SL ${sl?fmt(sl)+' ('+est(sl)+')':'none'} · full position, mark trigger, market close`+(existing.length?` · replaces ${existing.length} existing TP/SL (cancelled first)`:'');
+  if(!(await quantumAuthorize('Set TP/SL',detail))){toast('<b>Cancelled.</b> No TP/SL was sent.');return}
+  await refreshLive();
+  const blocked2=algoListBlocked();
+  if(blocked2){toast('<b>TP/SL not sent.</b><br>'+esc(blocked2));return}
+  const existingNow=algoFor(p.sym).map(a=>String(a.id)).sort().join(',');
+  if(existingNow!==existing.map(a=>String(a.id)).sort().join(',')){
+   toast('<b>Existing TP/SL changed while authorizing.</b> Nothing was sent — refresh and retry so protection is not duplicated.');return}
+  if(!positionStillMatches(p)){toast('<b>Position changed.</b> It no longer matches the authorized TP/SL. Nothing was sent — refresh and retry.');return}
+  if(!m||priceStale(m)){toast('<b>Mark price is stale.</b> Nothing was sent — wait for a fresh price, then retry.');loadFutures();return}
+  const mark2=m?priceOf(m):null;
+  const err2=validateTpSl(p.side,p.entry,mark2,tp,sl);
+  if(err2){toast('<b>TP/SL no longer valid.</b><br>'+esc(err2)+' Nothing was sent.');return}
+  const body=[{...positionalTpSl(p.sym,p.side,tp,sl),
+   client_order_id:pendingOrderId(JSON.stringify(['tpsl',p.sym,p.side,p.qty,tp,sl]))}];
+  await signIntent('Set TP/SL',detail,null,{body});
+  let cancelled=0;
+  for(const a of existing){
+   const r=await authApi('DELETE',`/v1/algo/order?order_id=${a.id}&symbol=${a.sym}`);
+   if(!r.json.success)throw new Error('Could not cancel existing TP/SL '+a.id+': '+JSON.stringify(r.json).slice(0,160)+' — new TP/SL was not placed.');
+   cancelled++}
+  const res=await authApi('POST','/v1/algo/order',body);
+  if(res.status<500&&res.json&&typeof res.json.success==='boolean')clearPendingOrder(body[0].client_order_id);
+  if(!res.json.success)throw new Error((cancelled?'Existing TP/SL was cancelled and the new one FAILED — position has NO TP/SL protection now. Retry immediately. ':'')+JSON.stringify(res.json).slice(0,200));
+  state.history.unshift({t:Date.now(),action:'Set TP/SL',detail,amount:0});save();
+  closeTpSl();toast('<b>TP/SL live on Orderly.</b><br>'+esc(detail));
+  await new Promise(r=>setTimeout(r,1500));await refreshLive();
+ }catch(e){tpslFail((e.message||'TP/SL failed').slice(0,300));
+  toast('<b>TP/SL failed.</b><br>'+esc((e.message||'').slice(0,260)))}
+ finally{tradeBusy=false;releaseOp('trade')}}
+async function cancelTpSl(){
+ const p=tpslPos;if(!p)return;
+ const blocked=algoListBlocked();if(blocked)return tpslFail(blocked);
+ const existing=algoFor(p.sym);
+ if(!existing.length){closeTpSl();return}
+ await cancelAlgoList(existing,`CANCEL TP/SL ${p.side.toUpperCase()} ${p.market}-PERP · ${existing.length} algo order(s)`);
+ closeTpSl()}
+async function cancelAlgoOrder(i){
+ const blocked=algoListBlocked();if(blocked){toast('<b>Cancel TP/SL blocked.</b><br>'+esc(blocked));return}
+ const a=(liveData.algoOrders||[])[i];if(!a)return;
+ const m=MARKETS.find(x=>x.sym===a.sym);
+ await cancelAlgoList([a],`CANCEL TP/SL ${m?m.name:a.sym}-PERP · algo ${a.id} · TP ${a.tp!=null?fmt(a.tp):'—'} / SL ${a.sl!=null?fmt(a.sl):'—'}`)}
+async function cancelAlgoList(list,detail){
+ const blocked=algoListBlocked();if(blocked){toast('<b>Cancel TP/SL blocked.</b><br>'+esc(blocked));return}
+ if(tradeBusy){toast('<b>Another order action is in progress.</b>');return}
+ tradeBusy=true;
+ if(!(await claimOp('trade'))){tradeBusy=false;return}
+ try{
+  if(!(await requireSetup('cancelling TP/SL')))return;
+  if(!(await quantumAuthorize('Cancel TP/SL',detail))){toast('<b>Cancelled.</b> TP/SL was not cancelled.');return}
+  await refreshLive();
+  const blocked2=algoListBlocked();
+  if(blocked2){toast('<b>TP/SL not cancelled.</b><br>'+esc(blocked2));return}
+  const idsNow=new Set((liveData.algoOrders||[]).map(a=>String(a.id)));
+  if(!list.every(a=>idsNow.has(String(a.id)))){
+   toast('<b>TP/SL list changed while authorizing.</b> Nothing was cancelled — refresh and retry.');return}
+  await signIntent('Cancel TP/SL',detail,null,{algoIds:list.map(a=>a.id),symbol:list[0].sym});
+  for(const a of list){
+   const r=await authApi('DELETE',`/v1/algo/order?order_id=${a.id}&symbol=${a.sym}`);
+   if(!r.json.success)throw new Error(JSON.stringify(r.json).slice(0,200))}
+  state.history.unshift({t:Date.now(),action:'Cancel TP/SL',detail,amount:0});save();
+  toast('<b>TP/SL cancelled.</b>');await refreshLive();
+ }catch(e){toast('<b>Cancel TP/SL failed.</b><br>'+esc((e.message||'').slice(0,220)))}
+ finally{tradeBusy=false;releaseOp('trade')}}
+
 async function settlePnl(){
  const nr=await authApi('GET','/v1/settle_nonce');
  const message={delegateContract:liveAcct.account,brokerId:LIVE.broker,chainId:LIVE.chainId,
@@ -3438,21 +4204,33 @@ async function fundAction(kind){
     max:((liveData.contractUsdc||0)+(liveData.walletUsdc||0))>0?(liveData.contractUsdc||0)+(liveData.walletUsdc||0):null,
     note:'After the amount, QELIUM reads Orderly’s vault deposit fee in OKB, then you re-enter your quantum password and ML-DSA-sign the deposit intent including a maximum fee 20% above it. Contract USDC is used first; any remainder is transferred from your wallet, which also pays OKB gas. Excess OKB sent for the fee is refunded by the contract. A progress panel stays on screen — gaps between wallet popups can be normal.'});
    if(!amt||amt<=0)return;
-   const contractHave=liveData.contractUsdc||0;
    const amtMicro=window.__qLastAmountMicro?BigInt(window.__qLastAmountMicro):BigInt(Math.round(amt*1e6));
-   const contractMicro=liveData.contractUsdcMicro!=null?BigInt(liveData.contractUsdcMicro):BigInt(Math.round(contractHave*1e6));
-   const walletMicro=liveData.walletUsdcMicro!=null?BigInt(liveData.walletUsdcMicro):BigInt(Math.round((liveData.walletUsdc||0)*1e6));
-   if(contractMicro+walletMicro<amtMicro){
+   /* Balances shown before the amount modal can be minutes old by now:
+      re-read contract + wallet USDC fresh and recompute the transfer
+      from those numbers, again right before authorization below. */
+   let contractMicro=0n,walletMicro=0n,contractHave=0;
+   const rereadDepositBalances=async()=>{
+    const r=await readContractWalletUsdc();
+    contractMicro=r.contractMicro;walletMicro=r.walletMicro??0n;
+    contractHave=Number(contractMicro)/1e6;
+    liveData.contractUsdcMicro=String(contractMicro);liveData.contractUsdc=contractHave;
+    liveData.walletUsdcMicro=String(walletMicro);liveData.walletUsdc=Number(walletMicro)/1e6};
+   const depositInsufficient=()=>{
+    if(contractMicro+walletMicro>=amtMicro)return false;
     startDepositProgress(1,'<b>Contract + wallet hold '+fmt(contractHave+(liveData.walletUsdc||0),2)+' USDC, less than the '+fmt(amt,2)+' USDC deposit.</b> Fund USDC on X Layer to your wallet first, or lower the amount. Nothing was sent and no fee was charged.',false);
     finishDepositProgress('warn','Deposit not started — not enough USDC','<b>Contract + wallet hold '+fmt(contractHave+(liveData.walletUsdc||0),2)+' USDC, less than the '+fmt(amt,2)+' USDC deposit.</b> Fund USDC on X Layer to your wallet first, or lower the amount. Nothing was sent and no fee was charged.');
     liveStatus('<b>Deposit not started — not enough USDC on X Layer.</b> Fund USDC to your wallet, then press Deposit again.');
-    return}
+    return true};
+   await rereadDepositBalances();
+   if(depositInsufficient())return;
    /* Read the vault deposit fee BEFORE authorization: the ML-DSA intent
       binds maxFee = fee * 1.2, and the contract reverts above it. */
    const vault=new E.Contract(LIVE.vault,VAULT_ABI,rpcProvider());
    const brokerHash=E.keccak256(E.toUtf8Bytes(LIVE.broker));
    const fee=await vault.getDepositFee(liveAcct.account,[liveAcct.accountId,brokerHash,LIVE.usdcHash,amtMicro]);
    const maxFee=fee*12n/10n;
+   await rereadDepositBalances();
+   if(depositInsufficient())return;
    const auth=await quantumAuthorize('Deposit to Orderly',
     'Deposit '+amt+' USDC from your Quantum Account contract first, then your wallet for any remainder, into the Orderly margin account associated with Quantum Account '+(liveAcct.account||'')+'. Orderly vault deposit fee is '+E.formatEther(fee)+' OKB; the signed maximum fee is '+E.formatEther(maxFee)+' OKB (fee × 1.2) and any excess OKB sent is refunded by the contract. Your wallet also pays X Layer gas.');
    if(!auth){toast('<b>Cancelled.</b> Nothing was deposited.');return}
@@ -3809,6 +4587,624 @@ if(liveAcct&&!state.identity&&localStorage.getItem('qelium-disconnected')!=='1')
 applyIdentity();renderAll();renderProfile();renderQuantum();renderLiveProfile();updateConnectModal();
 setInterval(()=>{if(liveKeys&&liveAcct?.account)refreshLive()},30000);
 </script>
-<script src="/i18n.js?v=12" defer></script>
+<script src="/i18n.js?v=18" defer></script>
+
+<script>
+const SPOT_TOKENS={OKB:{a:'0xe538905cf8410324e03A5A23C1c177a474D59b2b',d:18,native:true},USDT0:{a:'0x779Ded0c9e1022225f8E0630b35a9b54bE713736',d:6},USDG:{a:'0x4ae46a509F6b1D9056937BA4500cb143933D2dc8',d:6},USDC:{a:'0xB6CEceAB302E2E4948951eE7843FC24E92933061',d:6},QELIUM:{a:'0x5a7a538377c4293919d3a5b17acb427c43d91a63',d:18},'量子猫':{a:'0x1Ec639BD0DA5b45b63f2939fC9b9BF3C36aA98BB',d:18},LAIKA:{a:'0xE9C6a2A2b3499113e250990dD10a18aCBb85F204',d:18},wSPCXx:{a:'0x8e2eed8b8b5e13ea7bf38e50d7821d2c57309072',d:18}};
+const SPOT_ROUTER='0x4f0c28f5926afda16bf2506d5d9e57ea190f9bca',SPOT_QUOTER='0xd1b797d92d87b688193a2b976efc8d577d204343',SPOT_FACTORY='0x4b2ab38dbf28d31d467aa8993f6c2585981d6804';
+/* QELIUM/OKB lives in a Uniswap v4 pool (Xeno launch, native OKB, hook tax), not V3.
+   PoolKey verified on-chain: poolId = keccak256(abi.encode(key)) below. */
+const SPOT_V4={quoter:'0x8928074ca1b241d8ec02815881c1af11e8bc5219',router:'0x1cd182c94fcf42277b80dbb9060f88024809e61e',permit2:'0x000000000022d473030f116ddee9f6b43ac78ba3',poolId:'0x6124ac3a07883027e8ef6f8e7af82ceca1b4b101ba116708b17e1394573bfd14',c0:'0x0000000000000000000000000000000000000000',c1:'0x5a7a538377c4293919d3a5b17acb427c43d91a63',fee:0,tick:10,hooks:'0xe6962a9523ae386c231b195892f0c6cd478ae8ec'};
+const spotIsV4=()=>{const{base,quote}=spotPair();return base==='QELIUM'&&quote==='OKB'};
+/* LAIKA/wSPCXx lives in a Uniswap V2 pool (VECT launch pair, 0.3% fee);
+   no V3 pool exists for LAIKA. Router/factory are the official Uniswap
+   V2 X Layer deployments; pool verified via factory getPair. */
+const SPOT_V2={router:'0x182a927119d56008d921126764bf884221b10f59',factory:'0xDf38F24fE153761634Be942F9d859f3DBA857E95',pool:'0x6C489AD812E026a1A843bc8BAE458bD98078f7dD'};
+const spotIsV2=()=>{const{base,quote}=spotPair();return base==='LAIKA'&&quote==='wSPCXx'};
+const spotV4KeyWords=()=>pad(SPOT_V4.c0)+pad(SPOT_V4.c1)+pad(SPOT_V4.fee.toString(16))+pad(SPOT_V4.tick.toString(16))+pad(SPOT_V4.hooks);
+async function spotQuoteRawV4(zeroForOne,amountIn){
+ const data='0xaa9d21cb'+pad('20')+spotV4KeyWords()+pad(zeroForOne?'1':'0')+pad(amountIn.toString(16))+pad('100')+pad('0');
+ const res=await rpcCall(SPOT_V4.quoter,data);return BigInt('0x'+res.slice(2,66))}
+const spotEncBytes=(hex)=>{const h=hex.replace(/^0x/,'');return pad((h.length/2).toString(16))+h.padEnd(Math.ceil(h.length/64)*64,'0')};
+function spotV4SwapData(zeroForOne,amountIn,minOut,deadline){
+ const swapParam=pad('20')+spotV4KeyWords()+pad(zeroForOne?'1':'0')+pad(amountIn.toString(16))+pad(minOut.toString(16))+pad('120')+pad('0');
+ const curIn=zeroForOne?SPOT_V4.c0:SPOT_V4.c1,curOut=zeroForOne?SPOT_V4.c1:SPOT_V4.c0;
+ const settle=pad(curIn)+pad(amountIn.toString(16)),take=pad(curOut)+pad(minOut.toString(16));
+ const params=[swapParam,settle,take];
+ let arr=pad('3'),off=96;for(const x of params){arr+=pad(off.toString(16));off+=32+Math.ceil(x.length/64)*32}
+ for(const x of params)arr+=spotEncBytes(x);
+ const actions=spotEncBytes('060c0f');
+ const input=pad('40')+pad((64+actions.length/2).toString(16))+actions+arr;
+ const inputs=pad('1')+pad('20')+spotEncBytes(input);
+ const commands=spotEncBytes('10');
+ return '0x3593564c'+pad('60')+pad((96+commands.length/2).toString(16))+pad(deadline.toString(16))+commands+inputs}
+let spotQuoteState=null,spotBuy=true,spotPriceNow=null,spotFeeNow=null,spotPool=null,spotCandles=[],spotTfName='hour',spotTimer=null,spotSeq=0,spotQuoteSeq=0,spotSwapBusy=false;
+const spotPair=()=>{const[base,quote]=document.getElementById('spotPair').value.split('/');return{base,quote}};
+const spotFmt=(v)=>!isFinite(v)?'—':v>=1000?v.toLocaleString('en-US',{maximumFractionDigits:2}):v>=1?v.toPrecision(6).replace(/\.?0+$/,''):v>=0.0001?v.toPrecision(4):v.toFixed(10).replace(/0+$/,'').replace(/\.$/,'');
+function spotWriteUrl(){try{if(location.pathname!=='/trade')return;
+ history.replaceState(null,'','/trade?mode=spot&pair='+encodeURIComponent(document.getElementById('spotPair').value))}catch(e){}}
+function spotApplyDeepLink(){try{const q=new URLSearchParams(location.search);
+ if(q.get('mode')!=='spot')return;
+ const pair=q.get('pair'),sel=document.getElementById('spotPair');
+ if(pair&&[...sel.options].some(o=>o.value===pair)&&sel.value!==pair){sel.value=pair;spotPairChange()}
+ if(document.getElementById('spotPanel').hidden)spotMode(true)}catch(e){}}
+function spotMode(on){document.getElementById('spotPanel').hidden=!on;document.querySelector('#page-trade .trade-grid').style.display=on?'none':'';document.querySelector('#page-trade .mkt-wrap').style.display=on?'none':'';document.getElementById('chips').style.display=on?'none':'';document.getElementById('tabSpot').classList.toggle('active',on);document.getElementById('tabPerp').classList.toggle('active',!on);
+ document.getElementById('tabSpot').setAttribute('aria-pressed',String(on));
+ document.getElementById('tabPerp').setAttribute('aria-pressed',String(!on));
+ clearInterval(spotTimer);
+ if(on){spotWriteUrl();spotRenderQuick();spotLoadBalance();spotRefresh();
+  spotTimer=setInterval(()=>{if(!document.hidden&&!document.getElementById('spotPanel').hidden)spotRefresh(true)},20000)}
+ else{try{if(location.pathname==='/trade'&&new URLSearchParams(location.search).get('mode')==='spot')
+   history.replaceState(null,'','/trade')}catch(e){}}}
+function spotSlipSet(btn,v){document.getElementById('spotSlip').value=v;document.querySelectorAll('.spot-slips button').forEach(b=>b.classList.toggle('active',b===btn));spotRenderQuote()}
+function spotSideSet(buy){spotBuy=buy;const{base,quote}=spotPair();
+ document.getElementById('spotBuyBtn').classList.toggle('active',buy);document.getElementById('spotSellBtn').classList.toggle('active',!buy);
+ document.getElementById('spotBuyBtn').setAttribute('aria-pressed',String(buy));
+ document.getElementById('spotSellBtn').setAttribute('aria-pressed',String(!buy));
+ document.getElementById('spotAmtUnit').textContent=buy?quote:base;
+ const btn=document.getElementById('spotBtn');btn.textContent=(buy?'Buy ':'Sell ')+base;btn.classList.toggle('sell',!buy);
+ spotRenderQuick();spotLoadBalance();spotQuote()}
+function spotPairChange(){const{base,quote}=spotPair();spotHeader();document.getElementById('spotChartTitle').textContent=base+' / '+quote;
+ /* Reset every per-pair surface so the previous pair's fee/venue/quote
+    never shows for the new pair; venue is known without RPC. */
+ document.getElementById('spotPrice').textContent='—';spotPriceNow=null;spotPriceAt=0;spotPricePair=base+'/'+quote;
+ spotFeeNow=null;spotPool=null;spotCandles=[];spotQuoteState=null;drawSpotChart();
+ document.getElementById('spotFee').textContent='—';
+ document.getElementById('spotVenue').textContent=spotIsV4()?'Uniswap v4 · Xeno pool':spotIsV2()?'Uniswap V2 · X Layer':'Uniswap V3 · X Layer';
+ document.getElementById('spotOut').textContent='—';
+ const imp=document.getElementById('spotImpact');imp.textContent='';imp.className='spot-impact num';
+ document.getElementById('spotInfo').textContent='Enter amount for a live Uniswap quote.';
+ document.getElementById('spotBook').innerHTML='<div class="spot-empty">Loading pool depth…</div>';
+ document.getElementById('spotTrades').innerHTML='<div class="spot-empty">Loading recent pool trades…</div>';
+ spotWriteUrl();spotSideSet(spotBuy);spotLoadBalance();spotRefresh()}
+function spotTf(btn){spotTfName=btn.dataset.tf;document.querySelectorAll('.spot-tfs button').forEach(b=>b.classList.toggle('active',b===btn));spotCandles=[];drawSpotChart();spotLoadChart()}
+function spotBookTab(book){document.getElementById('spotBook').hidden=!book;document.getElementById('spotTrades').hidden=book;
+ document.getElementById('spotTabBook').classList.toggle('active',book);document.getElementById('spotTabTrades').classList.toggle('active',!book)}
+const pad=(h)=>h.replace(/^0x/,'').padStart(64,'0');
+async function rpcMethod(method,params){const body=JSON.stringify({jsonrpc:'2.0',id:1,method,params});
+ const urls=typeof location!=='undefined'&&location.protocol.startsWith('http')?[location.origin+'/api/rpc','https://rpc.xlayer.tech']:['https://rpc.xlayer.tech'];
+ let lastErr;
+ for(let round=0;round<3;round++){for(const u of urls){try{
+   const r=await fetch(u,{method:'POST',headers:{'content-type':'application/json'},body});
+   const j=await r.json().catch(()=>null);
+   if(j&&'result' in j)return j.result;
+   const msg=(j&&j.error&&(j.error.message||j.error))||('rpc http '+r.status);
+   if(/revert/i.test(String(msg)))throw Object.assign(new Error(String(msg)),{revert:true});
+   throw new Error(String(msg));
+  }catch(e){if(e.revert)throw e;lastErr=e}}
+  await new Promise(r=>setTimeout(r,600*(round+1)))}
+ throw lastErr}
+async function rpcCall(to,data){const res=await rpcMethod('eth_call',[{to,data},'latest']);
+ if(typeof res!=='string')throw new Error('rpc eth_call returned no data');return res}
+async function spotQuoteRaw(from,to,amountIn,fee){
+ if((from==='LAIKA'&&to==='wSPCXx')||(from==='wSPCXx'&&to==='LAIKA')){
+  const data='0xd06ca61f'+pad(amountIn.toString(16))+pad('40')+pad('2')+pad(SPOT_TOKENS[from].a)+pad(SPOT_TOKENS[to].a);
+  const res=await rpcCall(SPOT_V2.router,data);return BigInt('0x'+res.slice(194,258))}
+ if(spotIsV4()&&((from==='OKB'&&to==='QELIUM')||(from==='QELIUM'&&to==='OKB')))return spotQuoteRawV4(from==='OKB',amountIn);
+ const A=SPOT_TOKENS[from],B=SPOT_TOKENS[to];
+ const data='0xc6a5026a'+pad(A.a)+pad(B.a)+pad(amountIn.toString(16))+pad(fee.toString(16))+pad('0');
+ const res=await rpcCall(SPOT_QUOTER,data);return BigInt('0x'+res.slice(2,66))}
+async function spotBestQuote(from,to,amountIn){
+ if((from==='LAIKA'&&to==='wSPCXx')||(from==='wSPCXx'&&to==='LAIKA')){
+  try{const amountOut=await spotQuoteRaw(from,to,amountIn,3000);return amountOut>0n?{fee:3000,amountOut,v2:true}:null}catch(e){return null}}
+ if(spotIsV4()&&((from==='OKB'&&to==='QELIUM')||(from==='QELIUM'&&to==='OKB'))){try{const amountOut=await spotQuoteRaw(from,to,amountIn,0);return amountOut>0n?{fee:0,amountOut,v4:true}:null}catch(e){return null}}
+ const rs=await Promise.allSettled([100,500,3000,10000].map(async fee=>({fee,amountOut:await spotQuoteRaw(from,to,amountIn,fee)})));
+ let best=null;for(const r of rs){if(r.status==='fulfilled'&&r.value.amountOut>0n&&(!best||r.value.amountOut>best.amountOut))best=r.value}
+ return best}
+/* Price quote scaled up for tiny-priced tokens (1 量子猫 = 3598 micro-USDT0
+   rounds badly); accept once the output has enough precision. */
+async function spotPriceQuote(base,quote){const B=SPOT_TOKENS[base];
+ let best=null;for(const mult of[1n,100n,10000n]){const q=await spotBestQuote(base,quote,mult*10n**BigInt(B.d)).catch(()=>null);
+  if(q){best={...q,mult};if(q.amountOut>=1000n)break}}
+ return best}
+const spotLastGood={};
+function spotHeader(){const{base,quote}=spotPair();
+ document.getElementById('spotBadge').innerHTML=base==='OKB'?'<img src="/tokens/OKB.png" alt="">':base==='QELIUM'?'<img src="/favicon.svg" alt="">':base==='LAIKA'?'<img src="/tokens/laika.png" alt="">':'<img src="/tokens/quantum-cat.png" alt="">';
+ document.getElementById('spotSub').textContent='Spot · '+quote+' · '+(spotIsV4()?'Uniswap v4 · Xeno pool':spotIsV2()?'Uniswap V2 · X Layer':'Uniswap V3 · X Layer');
+ document.getElementById('spotPairName').textContent=base+' / '+quote}
+async function spotRefresh(light,attempt){attempt=attempt||0;const seq=++spotSeq,{base,quote}=spotPair(),Q=SPOT_TOKENS[quote],B=SPOT_TOKENS[base];
+ spotHeader();spotMaybeLoadBalance();
+ const best=await spotPriceQuote(base,quote).catch(()=>null);
+ if(seq!==spotSeq)return;
+ if(!best){
+  const cached=spotLastGood[base+'/'+quote];
+  if(cached){spotFeeNow=cached.fee;spotPriceNow=cached.price;spotPool=cached.pool;
+   spotPriceAt=0;spotPricePair=base+'/'+quote; /* cached mid is display-only, never fresh enough to swap on */
+   document.getElementById('spotPrice').textContent=spotFmt(cached.price);
+   document.getElementById('spotFee').textContent=cached.feeLabel;
+   document.getElementById('spotVenue').textContent=cached.venue;spotHeader();
+   if(attempt<3)setTimeout(()=>{if(!document.getElementById('spotPanel').hidden)spotRefresh(true,attempt+1)},3000);
+   return}
+  if(attempt<2){document.getElementById('spotPrice').textContent='…';
+   setTimeout(()=>{if(!document.getElementById('spotPanel').hidden)spotRefresh(light,attempt+1)},2500);return}
+  document.getElementById('spotPrice').textContent='No route';document.getElementById('spotFee').textContent='—';
+  document.getElementById('spotBook').innerHTML='<div class="spot-empty">No Uniswap pool route for '+base+' / '+quote+' right now. It retries automatically.</div>';
+  document.getElementById('spotTrades').innerHTML='<div class="spot-empty">No pool trades to show.</div>';
+  document.getElementById('spotChartSrc').textContent='No Uniswap pool for this pair — chart unavailable.';return}
+ spotFeeNow=best.fee;spotPriceNow=Number(best.amountOut)/10**Q.d/Number(best.mult);
+ spotPriceAt=Date.now();spotPricePair=base+'/'+quote;
+ document.getElementById('spotPrice').textContent=spotFmt(spotPriceNow);
+ document.getElementById('spotFee').textContent=best.v4?'hook tax':(best.fee/10000)+'%';
+ document.getElementById('spotVenue').textContent=best.v4?'Uniswap v4 · Xeno pool':best.v2?'Uniswap V2 · X Layer':'Uniswap V3 · X Layer';
+ if(best.v4){spotPool=SPOT_V4.poolId}else if(best.v2){spotPool=SPOT_V2.pool}else{
+ try{const res=await rpcCall(SPOT_FACTORY,'0x1698ee82'+pad(B.a)+pad(Q.a)+pad(best.fee.toString(16)));
+  spotPool='0x'+res.slice(-40);if(/^0x0+$/.test(spotPool))spotPool=null}catch(e){spotPool=null}}
+ if(seq!==spotSeq)return;
+ spotLastGood[base+'/'+quote]={price:spotPriceNow,fee:spotFeeNow,pool:spotPool,
+  feeLabel:document.getElementById('spotFee').textContent,venue:document.getElementById('spotVenue').textContent};
+ spotHeader();
+ spotDepth(seq);if(spotCandles.length)drawSpotChart();
+ if(!spotPool){if(attempt<4)setTimeout(()=>{if(!document.getElementById('spotPanel').hidden&&seq===spotSeq)spotRefresh(true,attempt+1)},2500);return}
+ spotLoadChart(seq);setTimeout(()=>spotLoadTrades(seq),1200)}
+async function spotDepth(seq){const{base,quote}=spotPair(),price=spotPriceNow,fee=spotFeeNow;
+ if(!price||fee===null||fee===undefined)return;const baseSizes=SPOT_TOKENS[quote].d===6?[10,50,100,500,1000,5000]:[0.01,0.05,0.1,0.5,1,2];
+ const rows=async(buy,sizes)=>(await Promise.all(sizes.map(async usd=>{try{let eff,sizeBase;
+    if(buy){const amtIn=BigInt(Math.round(usd*10**SPOT_TOKENS[quote].d));
+     const o=await spotQuoteRaw(quote,base,amtIn,fee);sizeBase=Number(o)/10**SPOT_TOKENS[base].d;eff=(Number(amtIn)/10**SPOT_TOKENS[quote].d)/sizeBase}
+    else{sizeBase=usd/price;const amtIn=BigInt(Math.round(sizeBase*10**SPOT_TOKENS[base].d));
+     const o=await spotQuoteRaw(base,quote,amtIn,fee);eff=(Number(o)/10**SPOT_TOKENS[quote].d)/sizeBase}
+    return isFinite(eff)&&eff>0&&sizeBase>0?{price:eff,size:sizeBase,total:eff*sizeBase}:null}catch(e){return null}}))).filter(Boolean);
+ /* Thin pools (e.g. 量子猫/USDT0 reserve ~$20) exhaust at $10: a fixed
+    $10-$5,000 ladder showed absurd prices (13.23 vs mid 0.0034). Scale the
+    ladder down until levels sit near mid; drop levels >25% from mid. */
+ let asks=[],bids=[];
+ for(const scale of[1,.1,.01,.001,.0001]){
+  const sizes=baseSizes.map(v=>v*scale);
+  /* Probe smallest level first: scale down while even it moves price >2%. */
+  const[pa,pb]=await Promise.all([rows(true,[sizes[0]]),rows(false,[sizes[0]])]);
+  if(seq!==spotSeq)return;
+  const impact=Math.max(pa[0]?pa[0].price/price-1:0,pb[0]?1-pb[0].price/price:0);
+  if(impact>0.02&&scale>0.0001)continue;
+  [asks,bids]=await Promise.all([rows(true,sizes),rows(false,sizes)]);
+  if(seq!==spotSeq)return;
+  asks=asks.filter(r=>r.price<=price*1.25);bids=bids.filter(r=>r.price>=price*.75);
+  break}
+ if(seq!==spotSeq||(!asks.length&&!bids.length))return;
+ const maxT=Math.max(...asks.concat(bids).map(r=>r.total),1e-12);
+ const row=(r,cls)=>'<div class="r '+cls+'"><i style="width:'+Math.round(r.total/maxT*100)+'%"></i><span class="'+(cls==='ask'?'down':'up')+'">'+spotFmt(r.price)+'</span><span>'+spotFmt(r.size)+'</span><span>'+spotFmt(r.total)+'</span></div>';
+ document.getElementById('spotBook').innerHTML='<div class="r hd"><span>Price ('+quote+')</span><span>Size ('+base+')</span><span>Total</span></div>'
+  +asks.slice().reverse().map(r=>row(r,'ask')).join('')
+  +'<div class="mid num">'+spotFmt(price)+'</div>'
+  +bids.map(r=>row(r,'bid')).join('')}
+const spotGeckoTok=(()=>{try{return JSON.parse(localStorage.getItem('qelium-spot-gecko-tok')||'{}')}catch(e){return{}}})();
+const spotGeckoCache=(()=>{try{return JSON.parse(localStorage.getItem('qelium-spot-gecko-cache')||'{}')}catch(e){return{}}})();
+const spotGeckoFlight={};
+function spotGeckoSave(){try{const ks=Object.keys(spotGeckoCache);
+  if(ks.length>24)ks.sort((a,b)=>spotGeckoCache[a].t-spotGeckoCache[b].t).slice(0,ks.length-24).forEach(k=>delete spotGeckoCache[k]);
+  localStorage.setItem('qelium-spot-gecko-cache',JSON.stringify(spotGeckoCache))}catch(e){}}
+/* GeckoTerminal free tier 429s hard (direct + shared Cloudflare egress).
+   One flight per path, 2-min fresh cache persisted across reloads, and
+   stale cache served on failure instead of an empty chart. */
+async function spotGecko(path){const hit=spotGeckoCache[path];
+ if(hit&&Date.now()-hit.t<120000)return{json:async()=>hit.j};
+ if(spotGeckoFlight[path])return spotGeckoFlight[path];
+ const flight=(async()=>{let lastErr;
+  for(const u of['https://api.geckoterminal.com/api/v2/'+path,'/api/gecko/'+path]){
+   try{const r=await fetch(u);if(r.ok){const j=await r.json();
+     spotGeckoCache[path]={t:Date.now(),j};spotGeckoSave();return{json:async()=>j}}
+    lastErr=new Error('gecko http '+r.status)}catch(e){lastErr=e}}
+  if(hit)return{json:async()=>hit.j};
+  throw lastErr||new Error('gecko unavailable')})();
+ spotGeckoFlight[path]=flight;
+ try{return await flight}finally{delete spotGeckoFlight[path]}}
+let spotChartBusy='';
+async function spotLoadChart(seq,attempt){attempt=attempt||0;if(!spotPool)return;
+ const pool=spotPool,{base,quote}=spotPair(),key=pool+'/'+spotTfName;
+ if(spotChartBusy===key)return;spotChartBusy=key;
+ try{
+  const agg=spotTfName==='minute'?5:1,lim=spotTfName==='day'?90:72;
+  const r=await spotGecko('networks/x-layer/pools/'+pool+'/ohlcv/'+spotTfName+'?aggregate='+agg+'&limit='+lim+'&currency=token&token=base');
+  const j=await r.json();let list=(j.data&&j.data.attributes&&j.data.attributes.ohlcv_list)||[];
+  if(!list.length)throw 0;
+  /* Gecko base token is our pair base on these pools; if a pool is ever
+     inverted, derive candles by inversion instead of a second API call. */
+  if(spotPriceNow&&Math.abs(Math.log(list[0][4]/spotPriceNow))>0.35)
+   list=list.map(c=>[c[0],1/c[1],1/c[3],1/c[2],1/c[4],c[5]]);
+  if(spotPool!==pool)return;
+  spotCandles=list.slice().reverse();drawSpotChart();
+  document.getElementById('spotChartSrc').textContent='Candles from the Uniswap pool (GeckoTerminal) · '+base+' priced in '+quote+'. Spot only — no leverage, no liquidation.';
+ }catch(e){
+  if(spotPool!==pool)return;
+  if(!spotCandles.length&&attempt<3)
+   setTimeout(()=>{if(!document.getElementById('spotPanel').hidden&&spotPool===pool)spotLoadChart(seq,attempt+1)},8000*(attempt+1));
+  else if(!spotCandles.length)
+   document.getElementById('spotChartSrc').textContent='Chart data unavailable for this pool right now — retrying automatically.';
+ }finally{if(spotChartBusy===key)spotChartBusy=''}}
+function drawSpotChart(){const cv=document.getElementById('spotChart');if(!cv)return;
+ const dpr=window.devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;if(!W||!H)return;
+ cv.width=W*dpr;cv.height=H*dpr;const x=cv.getContext('2d');x.scale(dpr,dpr);x.clearRect(0,0,W,H);
+ const cs=spotCandles;if(!cs.length){x.fillStyle='#6f6a5e';x.font='13px sans-serif';x.fillText('Loading candles…',14,28);
+  if(spotPriceNow){x.strokeStyle='rgba(201,164,92,.55)';x.setLineDash([4,4]);x.beginPath();x.moveTo(8,H/2);x.lineTo(W-64,H/2);x.stroke();x.setLineDash([]);
+   x.fillStyle='#c9a45c';x.font='11px ui-monospace,monospace';x.fillText(spotFmt(spotPriceNow),W-58,H/2+3)}return}
+ if(spotPriceNow){const lc=cs[cs.length-1];lc[4]=spotPriceNow;lc[2]=Math.max(lc[2],spotPriceNow);lc[3]=Math.min(lc[3],spotPriceNow)}
+ let hi=-1e99,lo=1e99;cs.forEach(c=>{hi=Math.max(hi,c[2]);lo=Math.min(lo,c[3])});
+ if(hi===lo){hi*=1.01;lo*=.99}const padY=(hi-lo)*.08;hi+=padY;lo-=padY;
+ const L=8,R=64,T=10,Bt=22,pw=W-L-R,ph=H-T-Bt,y=v=>T+(hi-v)/(hi-lo)*ph;
+ x.strokeStyle='rgba(255,255,255,.06)';x.fillStyle='#6f6a5e';x.font='10.5px ui-monospace,monospace';x.textAlign='left';
+ for(let i=0;i<=4;i++){const v=lo+(hi-lo)*i/4,yy=y(v);x.beginPath();x.moveTo(L,yy);x.lineTo(L+pw,yy);x.stroke();x.fillText(v<0.0001&&v>0?v.toExponential(1):spotFmt(v),L+pw+6,yy+3)}
+ const step=pw/cs.length,bw=Math.max(2,Math.min(14,step*.62));
+ cs.forEach((c,i)=>{const cx=L+step*i+step/2,up=c[4]>=c[1];x.strokeStyle=x.fillStyle=up?'#3fae6a':'#d9534f';
+  x.beginPath();x.moveTo(cx,y(c[2]));x.lineTo(cx,y(c[3]));x.stroke();
+  const y1=y(Math.max(c[1],c[4])),y2=y(Math.min(c[1],c[4]));x.fillRect(cx-bw/2,y1,bw,Math.max(1.5,y2-y1))});
+ const last=cs[cs.length-1][4];x.strokeStyle='rgba(201,164,92,.55)';x.setLineDash([4,4]);
+ x.beginPath();x.moveTo(L,y(last));x.lineTo(L+pw,y(last));x.stroke();x.setLineDash([]);
+ x.fillStyle='#c9a45c';x.fillText(last<0.0001&&last>0?last.toExponential(1):spotFmt(last),L+pw+6,y(last)+3);
+ const fmtT=t=>{const d=new Date(t*1000);return spotTfName==='day'?d.toLocaleDateString('en-GB',{day:'2-digit',month:'short'}):d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})};
+ x.fillStyle='#6f6a5e';x.fillText(fmtT(cs[0][0]),L,H-6);x.textAlign='right';x.fillText(fmtT(cs[cs.length-1][0]),L+pw,H-6);x.textAlign='left'}
+async function spotLoadTrades(seq,attempt){attempt=attempt||0;if(!spotPool)return;const pool=spotPool,{base,quote}=spotPair();
+ try{const r=await spotGecko('networks/x-layer/pools/'+pool+'/trades');
+  const j=await r.json(),list=(j.data||[]).slice(0,18);if(spotPool!==pool)return;
+  if(!list.length)throw 0;const ba=SPOT_TOKENS[base].a.toLowerCase(),qa=SPOT_TOKENS[quote].a.toLowerCase();
+  const rows=list.map(t=>{const a=t.attributes;let bAmt,qAmt,buy;
+   if(a.to_token_address.toLowerCase()===ba){buy=true;bAmt=+a.to_token_amount;qAmt=+a.from_token_amount}
+   else if(a.from_token_address.toLowerCase()===ba){buy=false;bAmt=+a.from_token_amount;qAmt=+a.to_token_amount}
+   else return '';
+   const price=bAmt?qAmt/bAmt:0,time=new Date(a.block_timestamp).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+   return '<div class="r"><span class="'+(buy?'up':'down')+'">'+spotFmt(price)+'</span><span>'+spotFmt(bAmt)+'</span><span>'+time+'</span></div>'}).join('');
+  if(!rows.replace(/<[^>]*>/g,'').trim())throw 0;
+  document.getElementById('spotTrades').innerHTML='<div class="r hd"><span>Price ('+quote+')</span><span>Size ('+base+')</span><span>Time</span></div>'+rows;
+ }catch(e){if(spotPool!==pool)return;if(attempt<3){setTimeout(()=>{if(!document.getElementById('spotPanel').hidden&&spotPool===pool)spotLoadTrades(seq,attempt+1)},8000*(attempt+1));return}
+  document.getElementById('spotTrades').innerHTML='<div class="spot-empty">Recent pool trades unavailable right now — retrying automatically.</div>'}}
+let spotPriceAt=0,spotPricePair=null;
+const SPOT_GAS_BUFFER=1000000000000000n; /* 0.001 OKB kept back for gas on native-OKB pays */
+const spotEsc=v=>typeof esc==='function'?esc(v):String(v);
+/* Strict decimal string -> BigInt: no commas, no exponents, no excess
+   decimals for the token. Float parsing lost wei precision and read
+   "1,5" as 1. */
+function spotParseAmount(str,decimals){
+ const t=String(str??'').trim();
+ if(!/^(?:0|[1-9]\d*)(?:\.\d+)?$/.test(t))return null;
+ const[a,b='']=t.split('.');
+ if(b.length>decimals)return null;
+ return BigInt(a)*10n**BigInt(decimals)+(b?BigInt(b.padEnd(decimals,'0')):0n)}
+/* Exact BigInt -> decimal string (trailing zeros trimmed). */
+function spotFmtBig(v,decimals){
+ const neg=v<0n;if(neg)v=-v;
+ const s=v.toString().padStart(decimals+1,'0');
+ const i=s.slice(0,s.length-decimals),f=decimals?s.slice(-decimals).replace(/0+$/,''):'';
+ return(neg?'-':'')+i+(f?'.'+f:'')}
+/* Floor-truncated display: never shows more than the BigInt holds, so
+   min-received / balance figures cannot round up past reality. */
+function spotFmtFloor(v,decimals,frac){
+ frac=frac==null?6:frac;
+ const s=spotFmtBig(v,decimals),dot=s.indexOf('.');
+ if(dot<0)return s;
+ const i=s.slice(0,dot),f=s.slice(dot+1,dot+1+frac).replace(/0+$/,'');
+ if(!f&&v>0n&&i==='0')return'<0.'+'0'.repeat(Math.max(0,frac-1))+'1';
+ return i+(f?'.'+f:'')}
+/* Slippage: hard-validated 0.01-50, never silently clamped. */
+function spotSlipVal(){
+ const t=String(document.getElementById('spotSlip').value??'').trim();
+ if(!/^(?:0|[1-9]\d*)(?:\.\d{1,4})?$/.test(t))return null;
+ const v=Number(t);return v>=0.01&&v<=50?v:null}
+const spotMinOut=(q,slip)=>q.amountOut*(1000000n-BigInt(Math.round(slip*10000)))/1000000n;
+/* Price impact vs the reference (mid) price shown in the headbar.
+   The reference itself comes from a small pool quote, so impact
+   includes pool fee / v4 hook tax — labelled as such in the panel. */
+function spotImpactOf(q){
+ const mid=q.mid||spotPriceNow;if(!mid||!(mid>0))return null;
+ const amtIn=Number(q.amountIn)/10**SPOT_TOKENS[q.from].d;
+ const out=Number(q.amountOut)/10**SPOT_TOKENS[q.to].d;
+ if(!(amtIn>0)||!(out>0))return null;
+ const eff=q.buy?amtIn/out:out/amtIn;
+ return q.buy?eff/mid-1:1-eff/mid}
+const spotPayToken=()=>{const{base,quote}=spotPair();
+ return{base,quote,pay:spotBuy?quote:base,recv:spotBuy?base:quote}};
+/* Pay-token balance, BigInt + wallet + token + timestamp. Quick buttons
+   and the balance row only ever use a fresh (<45s) reading for the
+   current wallet/pay token — never a guess. */
+let spotBalState=null,spotBalSeq=0,spotBalLastTry=0;
+function spotBalFresh(){
+ if(!spotBalState||typeof wallet==='undefined'||!wallet.address)return false;
+ return spotBalState.wallet.toLowerCase()===wallet.address.toLowerCase()&&
+  spotBalState.token===spotPayToken().pay&&Date.now()-spotBalState.at<=45000}
+function spotRenderQuick(){
+ const box=document.getElementById('spotQuick'),balEl=document.getElementById('spotBalVal');
+ if(!box)return;
+ const{base,quote,pay}=spotPayToken(),T=SPOT_TOKENS[pay];
+ const hasWallet=typeof wallet!=='undefined'&&!!wallet.address;
+ const fresh=spotBalFresh(),bal=fresh?spotBalState.bal:null;
+ if(balEl)balEl.textContent=!hasWallet?'Connect wallet'
+  :fresh?spotFmtFloor(bal,T.d,6)+' '+pay:'—';
+ if(spotBuy){
+  const nominals=quote==='OKB'?['0.1','0.5','1','5']
+   :quote==='wSPCXx'?['0.001','0.01','0.1','0.5']:['10','50','100','500'];
+  box.innerHTML=nominals.map(n=>{
+   const amt=spotParseAmount(n,T.d);
+   const dis=!hasWallet||!fresh||amt==null||amt>bal;
+   return '<button type="button"'+(dis?' disabled':'')+' aria-label="Buy '+n+' '+spotEsc(quote)+' worth"'+
+    ' title="'+(!hasWallet?'Connect wallet first':!fresh?'Balance loading':amt>bal?'Above your '+spotEsc(pay)+' balance':'Fill amount')+'"'+
+    ' onclick="spotQuickBuy(\''+n+'\')">'+n+' '+spotEsc(quote)+'</button>'}).join('');
+ }else{
+  box.innerHTML=[25,50,75,100].map(pct=>{
+   const native100=pct===100&&T.native;
+   const dis=!hasWallet||!fresh||bal<=0n||(native100&&bal<=SPOT_GAS_BUFFER);
+   return '<button type="button"'+(dis?' disabled':'')+' aria-label="Sell '+pct+'% of balance'+(native100?' minus gas buffer':'')+'"'+
+    ' title="'+(!hasWallet?'Connect wallet first':!fresh?'Balance loading':native100?'100% minus 0.001 OKB gas buffer':'Fill amount')+'"'+
+    ' onclick="spotQuickSell('+pct+')">'+(native100?'100% − gas':pct+'%')+'</button>'}).join('');
+ }}
+async function spotLoadBalance(force){
+ const{pay}=spotPayToken(),T=SPOT_TOKENS[pay];
+ if(typeof wallet==='undefined'||!wallet.address){spotBalState=null;spotRenderQuick();return}
+ const addr=wallet.address;
+ const same=spotBalState&&spotBalState.wallet.toLowerCase()===addr.toLowerCase()&&spotBalState.token===pay;
+ if(!force&&same&&Date.now()-spotBalLastTry<10000){spotRenderQuick();return}
+ const seq=++spotBalSeq;spotBalLastTry=Date.now();
+ try{
+  const bal=T.native?BigInt(await rpcMethod('eth_getBalance',[addr,'latest']))
+   :BigInt(await rpcCall(T.a,'0x70a08231'+pad(addr)));
+  const gasBal=T.native?bal:BigInt(await rpcMethod('eth_getBalance',[addr,'latest']));
+  if(seq!==spotBalSeq||!wallet.address||wallet.address.toLowerCase()!==addr.toLowerCase())return;
+  spotBalState={bal,gasBal,wallet:addr,token:pay,at:Date.now()};
+ }catch(e){/* keep last reading; freshness expiry disables quick buttons */}
+ spotRenderQuick()}
+function spotMaybeLoadBalance(){
+ const panel=document.getElementById('spotPanel');
+ if(!panel||panel.hidden)return;
+ if(typeof wallet==='undefined'||!wallet.address){if(spotBalState){spotBalState=null;spotRenderQuick()}return}
+ if(!spotBalFresh()||Date.now()-spotBalState.at>15000)spotLoadBalance()}
+function spotOnWalletChange(){
+ if(spotBalState&&(typeof wallet==='undefined'||!wallet.address||
+   spotBalState.wallet.toLowerCase()!==wallet.address.toLowerCase()))spotBalState=null;
+ spotRenderQuick();spotMaybeLoadBalance()}
+/* Quick buttons only fill the amount and re-quote — never auto-swap. */
+function spotQuickBuy(nominal){
+ const{pay}=spotPayToken(),T=SPOT_TOKENS[pay];
+ if(typeof wallet==='undefined'||!wallet.address){toast('<b>Connect wallet first.</b>');return}
+ if(!spotBalFresh()){spotLoadBalance(true);toast('<b>Balance loading.</b> Wait a moment, then tap again.');return}
+ const amt=spotParseAmount(nominal,T.d);
+ if(amt==null||amt>spotBalState.bal){
+  toast('<b>Above your balance.</b><br>'+spotEsc(spotFmtFloor(spotBalState.bal,T.d,6))+' '+spotEsc(pay)+' available.');return}
+ document.getElementById('spotAmt').value=nominal;spotQuote()}
+function spotQuickSell(pct){
+ const{pay}=spotPayToken(),T=SPOT_TOKENS[pay];
+ if(typeof wallet==='undefined'||!wallet.address){toast('<b>Connect wallet first.</b>');return}
+ if(!spotBalFresh()){spotLoadBalance(true);toast('<b>Balance loading.</b> Wait a moment, then tap again.');return}
+ const bal=spotBalState.bal;
+ const amt=pct===100&&T.native?bal-SPOT_GAS_BUFFER:bal*BigInt(pct)/100n;
+ if(amt<=0n){toast('<b>Amount too small.</b><br>Your '+spotEsc(pay)+' balance is dust for this percentage.');return}
+ document.getElementById('spotAmt').value=spotFmtBig(amt,T.d);spotQuote()}
+/* Fresh balance read for the swap gate: pay token + native OKB for gas. */
+async function spotCheckBalance(q){
+ const A=SPOT_TOKENS[q.from];
+ try{
+  const bal=A.native?BigInt(await rpcMethod('eth_getBalance',[wallet.address,'latest']))
+   :BigInt(await rpcCall(A.a,'0x70a08231'+pad(wallet.address)));
+  const gasBal=A.native?bal:BigInt(await rpcMethod('eth_getBalance',[wallet.address,'latest']));
+  spotBalState={bal,gasBal,wallet:wallet.address,token:q.from,at:Date.now()};
+  spotBalLastTry=Date.now();spotRenderQuick();
+  if(A.native){
+   const need=q.amountIn+SPOT_GAS_BUFFER;
+   if(bal<need)return{ok:false,msg:'Insufficient OKB: balance '+spotFmtFloor(bal,18,6)+
+    ' OKB, need '+spotFmtFloor(need,18,6)+' OKB (amount + 0.001 OKB gas buffer). Nothing was sent.'};
+  }else{
+   if(bal<q.amountIn)return{ok:false,msg:'Insufficient '+q.from+': balance '+
+    spotFmtFloor(bal,A.d,6)+' '+q.from+', need '+spotFmtBig(q.amountIn,A.d)+' '+q.from+'. Nothing was sent.'};
+   if(gasBal<=0n)return{ok:false,msg:'Wallet holds 0 OKB for gas. Fund OKB on X Layer first. Nothing was sent.'};
+  }
+  return{ok:true};
+ }catch(e){return{ok:false,msg:'Could not verify your '+q.from+' balance on-chain. Nothing was sent — check connection and press swap again.'}}}
+const spotTxLink=hash=>/^0x[0-9a-fA-F]{64}$/.test(String(hash))
+ ?'<a href="https://www.oklink.com/xlayer/tx/'+hash+'" target="_blank" rel="noopener">View on OKLink</a>'
+ :spotEsc(String(hash).slice(0,80));
+/* Poll the receipt so pending / success / failure is shown on-chain,
+   not assumed from the hash alone. */
+async function spotWaitReceipt(hash,label){
+ toast('<b>'+label+' pending…</b><br>'+spotTxLink(hash));
+ for(let i=0;i<45;i++){
+  await new Promise(r=>setTimeout(r,2000));
+  let receipt=null;
+  try{receipt=await rpcMethod('eth_getTransactionReceipt',[hash])}catch(e){}
+  if(receipt){
+   if(receipt.status==='0x1')toast('<b>'+label+' confirmed.</b><br>'+spotTxLink(hash));
+   else toast('<b>'+label+' failed on-chain.</b><br>'+spotTxLink(hash));
+   return receipt}
+  if(i%5===4)toast('<b>'+label+' still pending…</b><br>'+spotTxLink(hash));
+ }
+ toast('<b>'+label+' still pending.</b> Check the explorer before pressing again.<br>'+spotTxLink(hash));
+ return null}
+function spotConsumeQuote(){
+ spotQuoteState=null;
+ document.getElementById('spotAmt').value='';
+ document.getElementById('spotOut').textContent='—';
+ const imp=document.getElementById('spotImpact');imp.textContent='';imp.className='spot-impact num';
+ document.getElementById('spotInfo').textContent='Swap sent — enter an amount for a new quote.';
+ spotRenderQuote()}
+function spotRenderQuote(){
+ const q=spotQuoteState,box=document.getElementById('spotImpact'),
+  info=document.getElementById('spotInfo'),btn=document.getElementById('spotBtn');
+ if(!box)return;
+ if(!q){box.textContent='';box.className='spot-impact num';if(btn&&!spotSwapBusy)btn.disabled=false;return}
+ const slip=spotSlipVal(),B=SPOT_TOKENS[q.to];
+ info.textContent=q.v4?'Route: Uniswap v4 Xeno pool (hook tax included in quote).':q.v2?'Route: Uniswap V2 pool (0.3% fee).':'Route: Uniswap V3 fee '+(q.fee/10000)+'%.';
+ if(slip==null){box.className='spot-impact num warn';
+  box.innerHTML='<b>Slippage must be 0.01–50%.</b> Fix the slippage value — it is never silently clamped.';
+  if(btn)btn.disabled=true;return}
+ const minOut=spotMinOut(q,slip);
+ const impact=spotImpactOf(q),pct=impact==null?null:impact*100;
+ let html='Min received <b>'+spotFmtFloor(minOut,B.d,8)+' '+q.to+'</b> (slippage '+slip+'%)';
+ if(pct!=null)html='Price impact <b>'+pct.toFixed(2)+'%</b> vs reference (incl. pool fee/hook tax) · '+html;
+ if(pct!=null&&pct>25){box.className='spot-impact num block';
+  html+='<br><b>Blocked:</b> price impact above 25% — this pool is too thin for this amount. Reduce the amount.';
+  if(btn)btn.disabled=true}
+ else if(pct!=null&&pct>5){box.className='spot-impact num warn';
+  html+='<br><b>Warning:</b> high price impact above 5% — you receive much less than the reference price suggests.';
+  if(btn&&!spotSwapBusy)btn.disabled=false}
+ else{box.className='spot-impact num';if(btn&&!spotSwapBusy)btn.disabled=false}
+ box.innerHTML=html}
+const spotSnapNow=()=>({pair:document.getElementById('spotPair').value,buy:spotBuy,
+ amtStr:document.getElementById('spotAmt').value,slip:spotSlipVal()});
+const spotSnapMatches=q=>{const n=spotSnapNow();
+ return q&&q.pair===n.pair&&q.buy===n.buy&&q.amtStr===n.amtStr&&q.slip===n.slip};
+async function spotQuote(){const seq=++spotQuoteSeq,snap=spotSnapNow(),
+ {base,quote}=spotPair(),
+ from=spotBuy?quote:base,to=spotBuy?base:quote,info=document.getElementById('spotInfo'),out=document.getElementById('spotOut');
+ spotQuoteState=null;out.textContent='—';spotRenderQuote();
+ const A=SPOT_TOKENS[from],B=SPOT_TOKENS[to];
+ if(!String(snap.amtStr).trim()){info.textContent='Enter amount for a live Uniswap quote.';return}
+ const amountIn=spotParseAmount(snap.amtStr,A.d);
+ if(amountIn==null){info.textContent='Enter a plain decimal amount — no commas or exponents, max '+A.d+' decimals for '+from+'.';return}
+ if(amountIn<=0n){info.textContent='Amount is too small for this token.';return}
+ info.textContent='Quoting Uniswap…';let best=await spotBestQuote(from,to,amountIn).catch(()=>null);
+ if(seq!==spotQuoteSeq||!spotSnapMatches({...snap}))return; /* stale quote race */
+ if(!best)best=await spotBestQuote(from,to,amountIn).catch(()=>null);
+ if(seq!==spotQuoteSeq||!spotSnapMatches({...snap}))return;
+ if(!best){info.textContent='No Uniswap route for this pair/amount.';return}
+ spotQuoteState={...snap,from,to,amountIn,...best,mid:spotPriceNow,midAt:spotPriceAt,midPair:spotPricePair,
+  wallet:(typeof wallet!=='undefined'&&wallet.address)||null,quotedAt:Date.now()};
+ out.textContent=spotFmtFloor(best.amountOut,B.d,8)+' '+to;
+ spotRenderQuote()}
+async function spotSwap(){
+ if(spotSwapBusy){toast('<b>Spot swap already in progress.</b> Wait for it to finish.');return}
+ spotSwapBusy=true;
+ try{
+ if(!spotQuoteState)await spotQuote();
+ if(!spotQuoteState)return;
+ if(!wallet.address||!wallet.provider){toast('<b>Connect wallet first.</b>');return}
+ if(wallet.chainId!==196){toast('<b>Switch wallet to X Layer (196).</b>');return}
+ let q=spotQuoteState;
+ /* Revalidate the quote snapshot before sending: pair/side/amount/
+    slippage/wallet changed or quote older than 60s means the displayed
+    terms are stale — refresh the quote and make the user press again
+    on fresh terms. */
+ if(!spotSnapMatches(q)||Date.now()-q.quotedAt>60000||(q.wallet&&q.wallet!==wallet.address)){
+  await spotQuote();
+  toast('<b>Quote refreshed.</b> Pair, amount, slippage, wallet or price changed — check the new quote, impact and min received, then press swap again.');
+  return}
+ const slip=spotSlipVal();
+ if(slip==null){toast('<b>Slippage must be 0.01–50%.</b> Fix the slippage value, then press swap again. Nothing was sent.');
+  spotRenderQuote();return}
+ document.getElementById('spotSlip').value=String(slip); /* write back the effective value */
+ /* Impact gate needs a fresh reference mid for this pair — a missing or
+    stale mid is never treated as safe. */
+ const midFresh=()=>spotPriceNow>0&&spotPricePair===q.pair&&spotPriceAt>0&&Date.now()-spotPriceAt<=45000;
+ if(!midFresh()){
+  spotRefresh();
+  toast('<b>Reference price is stale.</b> Refreshing it now — check the impact, then press swap again. Nothing was sent.');
+  return}
+ const impact=spotImpactOf({...q,mid:spotPriceNow});
+ if(impact==null){
+  spotRefresh();
+  toast('<b>Price impact unavailable.</b> Refreshing the reference price — press swap again in a moment. Nothing was sent.');
+  return}
+ if(impact>0.25){
+  toast('<b>Swap blocked.</b> Price impact is above 25% — this pool is too thin for this amount. Reduce the amount. Nothing was sent.');
+  return}
+ if(typeof liveKeys==='undefined'||!liveKeys){
+  toast('<b>Unlock your quantum identity first.</b> Spot swaps need quantum authorization and an ML-DSA-signed intent, like perp orders.');
+  if(typeof openConnect==='function')openConnect();return}
+ /* Balance gate before the quantum password: insufficient funds must
+    not burn an authorization (or an approval's gas). */
+ const balBefore=await spotCheckBalance(q);
+ if(!balBefore.ok){toast('<b>Swap blocked.</b><br>'+esc(balBefore.msg));return}
+ const A=SPOT_TOKENS[q.from],B=SPOT_TOKENS[q.to];
+ const minOut=spotMinOut(q,slip);
+ const detail='Swap '+spotFmtBig(q.amountIn,A.d)+' '+q.from+' → at least '+spotFmtFloor(minOut,B.d,8)+' '+q.to+
+  ' (est. '+spotFmtFloor(q.amountOut,B.d,8)+' '+q.to+', slippage '+slip+'%'+
+  ', price impact '+(impact*100).toFixed(2)+'% vs reference)'+
+  (q.v4?' via Uniswap v4 Xeno pool (hook tax included)':q.v2?' via Uniswap V2 (fee 0.3%)':' via Uniswap V3 (fee '+(q.fee/10000)+'%)')+
+  ' on X Layer. Recipient: your wallet '+wallet.address+'.';
+ const walletAtAuth=wallet.address;
+ if(!(await quantumAuthorize('Spot swap',detail))){toast('<b>Cancelled.</b> No swap was sent.');return}
+ if(!spotSnapMatches(q)||spotQuoteState!==q||wallet.address!==walletAtAuth){
+  toast('<b>Quote changed while authorizing.</b> Nothing was sent — check the quote and press swap again.');return}
+ if(Date.now()-q.quotedAt>60000){
+  await spotQuote();
+  toast('<b>Quote expired while authorizing.</b> A fresh quote is shown — check it and press swap again. Nothing was sent.');
+  return}
+ if(!midFresh()||spotImpactOf({...q,mid:spotPriceNow})==null||spotImpactOf({...q,mid:spotPriceNow})>0.25){
+  spotRefresh();
+  toast('<b>Price moved while authorizing.</b> Nothing was sent — check the impact and press swap again.');
+  return}
+ const balAfter=await spotCheckBalance(q);
+ if(!balAfter.ok){toast('<b>Swap blocked.</b><br>'+esc(balAfter.msg));return}
+ /* ML-DSA-sign the spot intent exactly like perp orders, before any
+    approval or swap transaction is handed to the wallet. */
+ try{await signIntent('Spot swap',detail,null,{spot:{pair:q.pair,buy:q.buy,from:q.from,to:q.to,
+   amountIn:String(q.amountIn),amountOut:String(q.amountOut),minOut:String(minOut),
+   slippagePct:slip,fee:q.fee,v4:!!q.v4,v2:!!q.v2,wallet:wallet.address}})}
+ catch(e){toast('<b>Quantum signing failed.</b> No swap was sent.');return}
+ const btn=document.getElementById('spotBtn');btn.disabled=true;
+ const sendApproval=async(tx,label)=>{
+  const hash=await wallet.provider.request({method:'eth_sendTransaction',params:[tx]});
+  const receipt=await spotWaitReceipt(hash,label);
+  spotLoadBalance(true);
+  if(receipt&&receipt.status==='0x1'){
+   await spotQuote();
+   toast('<b>'+label+' confirmed.</b> Quote refreshed — press swap again to send the swap.<br>'+spotTxLink(hash));
+  }else if(receipt){
+   toast('<b>'+label+' failed on-chain.</b> The swap was not sent.<br>'+spotTxLink(hash));
+  }
+  return true};
+ const sendSwap=async(tx)=>{
+  const hash=await wallet.provider.request({method:'eth_sendTransaction',params:[tx]});
+  /* Consume the quote immediately: the same terms can never be sent
+     twice by pressing again. */
+  spotConsumeQuote();
+  await spotWaitReceipt(hash,'Swap');
+  spotLoadBalance(true);
+  return true};
+ try{
+  if(q.v4){
+   const zeroForOne=q.from==='OKB';
+   if(!zeroForOne){
+    const allow=BigInt(await rpcCall(A.a,'0xdd62ed3e'+pad(wallet.address)+pad(SPOT_V4.permit2)));
+    if(allow<q.amountIn){const ap='0x095ea7b3'+pad(SPOT_V4.permit2)+pad(q.amountIn.toString(16));
+     return await sendApproval({from:wallet.address,to:A.a,data:ap},'Approval')}
+    const p2=await rpcCall(SPOT_V4.permit2,'0x927da105'+pad(wallet.address)+pad(A.a)+pad(SPOT_V4.router));
+    const p2Amt=BigInt('0x'+p2.slice(2,66)),p2Exp=Number(BigInt('0x'+p2.slice(66,130)));
+    if(p2Amt<q.amountIn||p2Exp<Math.floor(Date.now()/1000)+60){
+     const exp=Math.floor(Date.now()/1000)+3600;
+     const ap2='0x87517c45'+pad(A.a)+pad(SPOT_V4.router)+pad(q.amountIn.toString(16))+pad(exp.toString(16));
+     return await sendApproval({from:wallet.address,to:SPOT_V4.permit2,data:ap2},'Permit2 approval')}}
+   const data=spotV4SwapData(zeroForOne,q.amountIn,minOut,Math.floor(Date.now()/1000)+600);
+   const tx={from:wallet.address,to:SPOT_V4.router,data};if(zeroForOne)tx.value='0x'+q.amountIn.toString(16);
+   return await sendSwap(tx)}
+  if(q.v2){
+   const allow=BigInt(await rpcCall(A.a,'0xdd62ed3e'+pad(wallet.address)+pad(SPOT_V2.router)));
+   if(allow<q.amountIn){const ap='0x095ea7b3'+pad(SPOT_V2.router)+pad(q.amountIn.toString(16));
+    return await sendApproval({from:wallet.address,to:A.a,data:ap},'Approval')}
+   const data='0x38ed1739'+pad(q.amountIn.toString(16))+pad(minOut.toString(16))+pad('a0')+pad(wallet.address)+pad((Math.floor(Date.now()/1000)+600).toString(16))+pad('2')+pad(A.a)+pad(B.a);
+   return await sendSwap({from:wallet.address,to:SPOT_V2.router,data})}
+  if(!A.native){const allowData='0xdd62ed3e'+pad(wallet.address)+pad(SPOT_ROUTER);const allow=BigInt(await rpcCall(A.a,allowData));
+   if(allow<q.amountIn){const ap='0x095ea7b3'+pad(SPOT_ROUTER)+pad(q.amountIn.toString(16));
+    return await sendApproval({from:wallet.address,to:A.a,data:ap},'Approval')}}
+  const data='0x04e45aaf'+pad(A.a)+pad(B.a)+pad(q.fee.toString(16))+pad(wallet.address)+pad(q.amountIn.toString(16))+pad(minOut.toString(16))+pad('0');
+  const tx={from:wallet.address,to:SPOT_ROUTER,data};if(A.native)tx.value='0x'+q.amountIn.toString(16);
+  return await sendSwap(tx);
+ }catch(e){toast('<b>Swap not sent.</b><br>'+esc(String((e&&e.message)||e).slice(0,220)))}
+ finally{btn.disabled=false}
+ }finally{spotSwapBusy=false;spotRenderQuote()}}
+const SPOT_PAIRS=[['OKB','USDT0'],['OKB','USDC'],['OKB','USDG'],['量子猫','USDT0'],['量子猫','OKB'],['QELIUM','OKB'],['LAIKA','wSPCXx']];
+const spotDropPrices={};
+function spotPairLogo(base){return base==='OKB'?'<img class="tok md" src="/tokens/OKB.png" alt="">':base==='QELIUM'?'<img class="tok md" src="/favicon.svg" alt="">':base==='LAIKA'?'<img class="tok md" src="/tokens/laika.png" alt="">':'<img class="tok md" src="/tokens/quantum-cat.png" alt="">'}
+function renderSpotDrop(){const q=(document.getElementById('spotDropSearch').value||'').trim().toLowerCase();
+ const cur=document.getElementById('spotPair').value;let shown=0;
+ document.getElementById('spotDropBody').innerHTML=SPOT_PAIRS.filter(([b,qt])=>!q||(b+'/'+qt).toLowerCase().includes(q)).map(([b,qt])=>{shown++;
+  const v=b+'/'+qt,pr=spotDropPrices[v];
+  return '<tr class="'+(v===cur?'sel':'')+'" tabindex="0" onclick="pickSpotPair(\''+v+'\')" onkeydown="if(event.target===this&&(event.key===\'Enter\'||event.key===\' \')){event.preventDefault();pickSpotPair(\''+v+'\')}"><td>'+spotPairLogo(b)+b+' / '+qt+'</td><td class="r num">'+(pr?spotFmt(pr):'…')+'</td><td class="r hide-xs" style="color:var(--dim)">'+(b==='QELIUM'?'Uniswap v4':b==='LAIKA'?'Uniswap V2':'Uniswap V3')+'</td></tr>'}).join('');
+ document.getElementById('spotDropEmpty').hidden=shown>0}
+async function loadSpotDropPrices(){await Promise.all(SPOT_PAIRS.map(async([b,qt])=>{
+ try{const save=document.getElementById('spotPair').value;
+  /* spotBestQuote v4 branch keys off current pair; quote QELIUM via v4 directly */
+  let price=null;
+  if(b==='QELIUM'){const o=await spotQuoteRawV4(false,10n**18n);price=Number(o)/1e18}
+  else{const r=await spotPriceQuote(b,qt);if(r)price=Number(r.amountOut)/10**SPOT_TOKENS[qt].d/Number(r.mult)}
+  if(price)spotDropPrices[b+'/'+qt]=price}catch(e){}}));
+ if(!document.getElementById('spotDrop').hidden)renderSpotDrop()}
+function toggleSpotDrop(e){e.stopPropagation();const d=document.getElementById('spotDrop'),open=d.hidden;
+ d.hidden=!open;document.getElementById('spotPairBtn').setAttribute('aria-expanded',String(open));
+ if(open){renderSpotDrop();loadSpotDropPrices();setTimeout(()=>document.getElementById('spotDropSearch').focus(),30)}}
+function pickSpotPair(v){document.getElementById('spotDrop').hidden=true;
+ document.getElementById('spotPairBtn').setAttribute('aria-expanded','false');
+ const sel=document.getElementById('spotPair');if(sel.value!==v){sel.value=v;spotPairChange()}}
+document.addEventListener('click',e=>{const d=document.getElementById('spotDrop');
+ if(d&&!d.hidden&&!e.target.closest('.spot-pairwrap')){d.hidden=true;document.getElementById('spotPairBtn').setAttribute('aria-expanded','false')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const d=document.getElementById('spotDrop');if(d)d.hidden=true}});
+window.addEventListener('resize',()=>{if(!document.getElementById('spotPanel').hidden)drawSpotChart()});
+spotRenderQuick();
+if(location.pathname==='/trade')spotApplyDeepLink();
+</script>
+<script>/* audit2 UI: spot price label quote follows the pair subline (display only) */(function(){var sub=document.getElementById("spotSub"),q=document.getElementById("spotPriceQuote");if(!sub||!q)return;function sync(){var p=sub.textContent.split("\u00b7");if(p[1])q.textContent=p[1].trim()}new MutationObserver(sync).observe(sub,{childList:true,characterData:true,subtree:true});sync()})();</script>
 </body>
 </html>

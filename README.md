@@ -9,6 +9,9 @@ QELIUM is a quantum-gated perpetual trading platform built on existing Orderly m
 - **ML-DSA-65 device key** (created in the browser) authorizes account actions: set/rotate delegate, deposit, withdraw/exit. Signatures are verified on-chain by X Layer's post-quantum precompiles.
 - **SLH-DSA root key** for recovery and device/delegate rotation.
 - **Quantum authorization before trading**: long, short, close, and cancel require the quantum password; an ML-DSA intent binds the exact order before QELIUM releases it to Orderly.
+- **30 featured perpetual markets** on existing Orderly mainnet markets (OKB, ETH, BTC, SOL, DOGE, XRP, BNB, LINK, AVAX, ZEC, HYPE, NEAR, AAVE, TAO, INJ, SUI, TRX, ARB, POL, MNT, MON, XPL, FET, ONDO, JUP, CAKE, XMR, XAU, TSLA, NVDA), including stocks/TradFi (XAU, TSLA, NVDA).
+- **TP/SL**: full-position take-profit / stop-loss via Orderly algo orders (mark-price trigger, market execution on trigger; slippage/gap possible), set/change/cancel from the trade panel, position row, and profile — quantum-authorized like other orders.
+- **Spot**: quantum-authorized spot swaps on X Layer (Uniswap V3/V2/v4 routes) — OKB/USDT0, OKB/USDC, OKB/USDG, 量子猫/USDT0, 量子猫/OKB, QELIUM/OKB, LAIKA/wSPCXx — with chart, indicative order book, recent pool trades, price-impact warning/block, and tokens landing directly in the user's wallet. The swap itself is executed by Uniswap contracts; QELIUM's quantum gate runs before the wallet signs.
 - **Delegate + trade-only key**: the delegate signs to Orderly for the Quantum Account; the trading key has `read,trading` scope only (no withdraw), 24-hour expiry, renew/revoke in Profile.
 - **Withdrawals** from Orderly can only land in the user's Quantum Account contract; funds leave it only with a valid post-quantum signature to the user's wallet.
 - The encrypted identity backup stays in the user's browser/device — it is not uploaded to QELIUM's server.

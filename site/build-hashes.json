@@ -9,11 +9,11 @@
   },
   "github": "https://github.com/QeliumXYZ/qelium-perp",
   "sha256": {
-    "index.html": "219890aafd86ef0a803156e46ca09a895907cff1af17a8a0e437cf93fc660af6",
-    "i18n.js": "e23df3a0cedb8eedeccf9f8d17ac7a7187e4bc235f7e779beabb89bcf284b7d7",
+    "index.html": "569377ccf4a9b01f01c5f7948c6022d46e5924003d6765a644b0a4e04c888153",
+    "i18n.js": "61f3dec63a4588f71d801593ef45a3722be31f9f4d8e6ed13779c43b41a59d59",
     "qelium-live.js": "7e8978794849025f95bec9adf8910c66a8d45cdda6f1c6752dad60f5e73973f6",
     "recovery.html": "4dbb33a29c7a3ee6b74e6eb3526828033ccbfff02a18a9a046397d6d2a49d63a",
-    "_worker.js": "6a0d265acd80b8db758c8df965081eee251b45b4b2e50948983e26bf1de23c6c",
+    "_worker.js": "f4ca4b0435d404ddaff0d453bbfbde2d0f62d9083a0cba8bb6a66c8a055e3ee6",
     "404.html": "b1ed1850c6f4a21aac3e0a856196f6765954becfcdfe1ab55b5f2087ccaea1d9"
   }
 }
